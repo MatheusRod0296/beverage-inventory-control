@@ -31,7 +31,7 @@
 .app-sidebar .nav-link:hover,
 .app-mobile-nav .nav-link.active,
 .app-mobile-nav .nav-link:hover {
-  background: rgba(31, 111, 235, 0.1);
+  background: #e9ecef;
   color: #1f6feb;
 }
 

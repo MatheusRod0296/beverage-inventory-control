@@ -15,8 +15,13 @@
   --app-max-width: 72rem;
 }
 
+html {
+  background-color: #f4f4f5;
+}
+
 body {
   min-height: 100dvh;
+  --bs-body-bg: #f4f4f5;
   background-color: #f4f4f5;
 }
 
