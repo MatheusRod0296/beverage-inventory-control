@@ -354,6 +354,33 @@ describe('DashboardPage', () => {
     expect(component.lowStock()).toEqual([lowStockItem]);
   });
 
+  it('recarrega as notificações do card ao acionar o refresh', async () => {
+    const fixture = createPage({ lowStockItems: [lowStockItem] });
+    const component = fixture.componentInstance;
+    await component.init();
+    const refreshed: LowStockProduct = { ...lowStockItem, quantity_total: 0 };
+    lowStock.mockResolvedValue([refreshed]);
+    lowStock.mockClear();
+
+    await component.refreshLowStock();
+    fixture.detectChanges();
+
+    expect(lowStock).toHaveBeenCalledTimes(1);
+    expect(component.lowStock()).toEqual([refreshed]);
+  });
+
+  it('expõe um botão de refresh acessível no card de estoque baixo', async () => {
+    const fixture = createPage({ lowStockItems: [lowStockItem] });
+    await fixture.componentInstance.init();
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector(
+      'aside .card button[aria-label="Atualizar notificações de estoque"]',
+    ) as HTMLButtonElement;
+    expect(button).toBeTruthy();
+    expect(button.querySelector('i.bi-arrow-clockwise')).toBeTruthy();
+  });
+
   it('renderiza as setas com rótulos acessíveis em pt-BR', async () => {
     const fixture = createPage({ items: [product], total: 1 });
     await fixture.componentInstance.init();

@@ -129,10 +129,21 @@
     <aside class="col-12 col-xl-4">
       <div class="card">
         <div class="card-body">
-          <h3 class="h6 text-uppercase text-secondary mb-3">
-            <i class="bi bi-exclamation-triangle me-1"></i>
-            Estoque baixo
-          </h3>
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h3 class="h6 text-uppercase text-secondary mb-0">
+              <i class="bi bi-exclamation-triangle me-1"></i>
+              Estoque baixo
+            </h3>
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-secondary"
+              aria-label="Atualizar notificações de estoque"
+              [disabled]="lowStockLoading()"
+              (click)="refreshLowStock()"
+            >
+              <i class="bi bi-arrow-clockwise"></i>
+            </button>
+          </div>
 
           @if (lowStockLoading()) {
             <p class="text-secondary">

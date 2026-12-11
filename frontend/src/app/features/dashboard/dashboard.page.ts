@@ -87,8 +87,7 @@ export class DashboardPage implements OnInit {
     }
   }
 
-  async loadLowStock(): Promise<void> {
-    this.lowStockLoading.set(true);
+  async loadLowStock(): Promise<void> {    this.lowStockLoading.set(true);
     this.lowStockError.set(null);
 
     try {
@@ -98,6 +97,10 @@ export class DashboardPage implements OnInit {
     } finally {
       this.lowStockLoading.set(false);
     }
+  }
+
+  async refreshLowStock(): Promise<void> {
+    await this.loadLowStock();
   }
 
   async applyCategory(categoryId: string): Promise<void> {
