@@ -82,24 +82,24 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| QUICK-01 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-02 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-03 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-04 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-05 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-06 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-07 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-08 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-09 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-10 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-11 | P1: Movimentação rápida por linha | Design | Implementing |
-| QUICK-12 | P1: Movimentação rápida por linha | Design | Implementing |
+| QUICK-01 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-02 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-03 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-04 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-05 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-06 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-07 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-08 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-09 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-10 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-11 | P1: Movimentação rápida por linha | Design | Verified |
+| QUICK-12 | P1: Movimentação rápida por linha | Design | Verified |
 
 **ID format:** `[CATEGORY]-[NUMBER]` (e.g., `AUTH-01`, `CART-03`, `NOTIF-02`)
 
 **Status values:** Pending → In Design → In Tasks → Implementing → Verified
 
-**Coverage:** 12 total, 0 mapped to tasks, 12 mapped to implementation
+**Coverage:** 12 total, 0 mapped to tasks, 12 verificados
 
 ---
 
