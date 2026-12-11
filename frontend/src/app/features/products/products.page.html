@@ -1,0 +1,76 @@
+<section class="page">
+  <header class="page-header">
+    <h2>Produtos</h2>
+    <button type="button" (click)="startCreate()">Novo produto</button>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <label for="product-category">Categoria</label>
+    <select id="product-category" formControlName="category_id">
+      <option value="">Selecione uma categoria</option>
+      @for (category of categories(); track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+      }
+    </select>
+    @if (form.controls.category_id.touched && form.controls.category_id.invalid) {
+      <p class="field-error">Selecione uma categoria.</p>
+    }
+
+    <label for="product-name">Nome</label>
+    <input id="product-name" type="text" formControlName="name" maxlength="120" />
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <p class="field-error">Informe o nome do produto.</p>
+    }
+
+    <label for="product-description">Descrição</label>
+    <textarea id="product-description" formControlName="description" rows="3" maxlength="500"></textarea>
+
+    @if (formError()) {
+      <p class="error" role="alert">{{ formError() }}</p>
+    }
+
+    <div class="actions">
+      <button type="submit" [disabled]="saving()">
+        {{ editingId() ? 'Salvar alterações' : 'Adicionar produto' }}
+      </button>
+      @if (editingId()) {
+        <button type="button" class="secondary" (click)="cancelEdit()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  @if (loading()) {
+    <p>Carregando produtos...</p>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <ul class="list">
+    @for (product of products(); track product.id) {
+      <li>
+        <div class="info">
+          <strong>{{ product.name }}</strong>
+          <span>{{ product.category_name }} · Estoque: {{ product.quantity_total }}</span>
+          @if (product.description) {
+            <span>{{ product.description }}</span>
+          }
+        </div>
+        <div class="row-actions">
+          <button type="button" class="secondary" (click)="startEdit(product)">Editar</button>
+          <button
+            type="button"
+            class="danger"
+            [disabled]="deletingId() === product.id"
+            (click)="remove(product)"
+          >
+            Excluir
+          </button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty">Nenhum produto cadastrado.</li>
+    }
+  </ul>
+</section>
