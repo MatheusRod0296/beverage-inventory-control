@@ -1,1 +1,41 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+:root {
+  --bs-primary: #1f6feb;
+  --bs-primary-rgb: 31, 111, 235;
+  --bs-link-color: #1f6feb;
+  --bs-link-hover-color: #1558b0;
+  --bs-link-color-rgb: 31, 111, 235;
+  --bs-link-hover-color-rgb: 21, 88, 176;
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --app-max-width: 72rem;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: #f5f7fb;
+}
+
+.btn-primary {
+  --bs-btn-bg: #1f6feb;
+  --bs-btn-border-color: #1f6feb;
+  --bs-btn-hover-bg: #1558b0;
+  --bs-btn-hover-border-color: #1558b0;
+  --bs-btn-active-bg: #1558b0;
+  --bs-btn-active-border-color: #1558b0;
+}
+
+.text-primary {
+  color: #1f6feb !important;
+}
+
+.app-container {
+  width: 100%;
+  max-width: var(--app-max-width);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}

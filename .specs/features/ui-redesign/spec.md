@@ -153,8 +153,8 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 | -------------- | ----- | ----- | ------ |
 | UI-01 | P1: Fundação visual | In Design | Implementing |
 | UI-02 | P1: Fundação visual | In Design | Implementing |
-| UI-03 | P1: Fundação visual | In Design | Pending |
-| UI-04 | P1: Fundação visual | In Design | Pending |
+| UI-03 | P1: Fundação visual | In Design | Implementing |
+| UI-04 | P1: Fundação visual | In Design | Implementing |
 | UI-05 | P1: Shell e navegação responsiva | In Design | Pending |
 | UI-06 | P1: Shell e navegação responsiva | In Design | Pending |
 | UI-07 | P1: Shell e navegação responsiva | In Design | Pending |

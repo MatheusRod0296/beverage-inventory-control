@@ -14,7 +14,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ## Progress
 
 - [x] T1 — dependências de UI
-- [ ] T2 — estilos globais e tema
+- [x] T2 — estilos globais e tema
 - [ ] T3 — shell e navegação responsiva
 - [ ] T4 — login centralizado
 - [ ] T5 — dashboard
@@ -140,6 +140,8 @@ Execution is strictly sequential. This feature has 8 tasks and fits a single bat
 **Gate**: build
 
 **Commit**: `style(ui): load bootstrap theme and inter font`
+
+**Status**: ✅ Complete
 
 ---
 
