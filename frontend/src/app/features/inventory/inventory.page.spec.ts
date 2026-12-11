@@ -131,6 +131,35 @@ describe('InventoryPage', () => {
     );
   });
 
+  it('desabilita o envio e ignora clique duplo durante a movimentação', async () => {
+    const fixture = createPage();
+    const component = fixture.componentInstance;
+    await component.load();
+    let resolveIncrease!: (total: number) => void;
+    increase.mockReturnValue(
+      new Promise<number>((resolve) => {
+        resolveIncrease = resolve;
+      }),
+    );
+
+    component.form.setValue({ product_id: 'prod-1', quantity: 2 });
+    const first = component.submit('increase');
+    const second = component.submit('increase');
+    fixture.detectChanges();
+
+    const buttons = Array.from(
+      fixture.nativeElement.querySelectorAll('form button'),
+    ) as HTMLButtonElement[];
+    expect(buttons.every((button) => button.disabled)).toBe(true);
+
+    resolveIncrease(8);
+    await Promise.all([first, second]);
+    fixture.detectChanges();
+
+    expect(increase).toHaveBeenCalledTimes(1);
+    expect(buttons.every((button) => button.disabled)).toBe(false);
+  });
+
   it('filtra os produtos pela categoria selecionada', async () => {
     const otherCategory: Category = {
       ...category,
