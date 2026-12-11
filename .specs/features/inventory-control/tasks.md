@@ -24,7 +24,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T9 — AuthService
 - [x] T10 — guards
 - [x] T11 — CategoriesService
-- [ ] T12 — ProductsService
+- [x] T12 — ProductsService
 - [ ] T13 — InventoryService
 - [ ] T14 — página de login
 - [ ] T15 — shell
@@ -431,6 +431,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(data): add products service with stock view`
+
+**Status**: ✅ Complete
 
 ---
 

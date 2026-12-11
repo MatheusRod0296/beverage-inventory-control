@@ -212,12 +212,12 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 | CAT-09 | P1: Categorias | Design | Implementing |
 | PROD-01 | P1: Produtos | Design | Implementing |
 | PROD-02 | P1: Produtos | Design | Implementing |
-| PROD-03 | P1: Produtos | Design | Pending |
+| PROD-03 | P1: Produtos | Design | Implementing |
 | PROD-04 | P1: Produtos | Design | Implementing |
-| PROD-05 | P1: Produtos | Design | Pending |
+| PROD-05 | P1: Produtos | Design | Implementing |
 | PROD-06 | P1: Produtos | Design | Implementing |
 | PROD-07 | P1: Produtos | Design | Implementing |
-| PROD-08 | P1: Produtos | Design | Pending |
+| PROD-08 | P1: Produtos | Design | Implementing |
 | INV-01 | P1: Inventário | Design | Implementing |
 | INV-02 | P1: Inventário | Design | Implementing |
 | INV-03 | P1: Inventário | Design | Implementing |
