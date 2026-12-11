@@ -19,7 +19,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T4 — triggers de guarda
 - [x] T5 — RPCs de estoque
 - [x] T6 — modelos e validadores
-- [ ] T7 — mapeamento de erros
+- [x] T7 — mapeamento de erros
 - [ ] T8 — provider Supabase
 - [ ] T9 — AuthService
 - [ ] T10 — guards
@@ -294,6 +294,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(domain): map supabase errors to pt-br messages`
+
+**Status**: ✅ Complete
 
 ---
 
