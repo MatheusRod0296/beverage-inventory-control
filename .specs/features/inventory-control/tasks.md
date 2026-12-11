@@ -20,7 +20,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T5 — RPCs de estoque
 - [x] T6 — modelos e validadores
 - [x] T7 — mapeamento de erros
-- [ ] T8 — provider Supabase
+- [x] T8 — provider Supabase
 - [ ] T9 — AuthService
 - [ ] T10 — guards
 - [ ] T11 — CategoriesService
@@ -321,6 +321,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(core): add supabase client provider`
+
+**Status**: ✅ Complete
 
 ---
 

@@ -195,8 +195,8 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 | AUTH-02 | P1: Autenticação | Design | Implementing |
 | AUTH-03 | P1: Autenticação | Design | Pending |
 | AUTH-04 | P1: Autenticação | Design | Pending |
-| AUTH-05 | P1: Autenticação | Design | Pending |
-| AUTH-06 | P1: Autenticação | Design | Pending |
+| AUTH-05 | P1: Autenticação | Design | Implementing |
+| AUTH-06 | P1: Autenticação | Design | Implementing |
 | AUTH-07 | P1: Autenticação | Design | Pending |
 | AUTH-08 | P1: Autenticação | Design | Pending |
 | AUTH-09 | P1: Autenticação | Design | Pending |
@@ -235,7 +235,7 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 | NFR-02 | P1: Segurança | Design | Implementing |
 | NFR-03 | P1: Segurança | Design | Implementing |
 | NFR-04 | P1: Segurança | Design | Implementing |
-| NFR-05 | P1: Segurança | Design | Pending |
+| NFR-05 | P1: Segurança | Design | Implementing |
 | NFR-06 | P1: Segurança | Design | Implementing |
 
 **Coverage:** 46 total, 46 mapped to tasks, 46 pendentes de verificação.
