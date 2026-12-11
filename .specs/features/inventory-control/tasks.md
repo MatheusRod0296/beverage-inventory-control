@@ -32,7 +32,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T17 — página de produtos
 - [x] T18 — página de inventário
 - [x] T19 — rotas e shell raiz
-- [ ] T20 — providers da aplicação
+- [x] T20 — providers da aplicação
 - [ ] T21 — assets PWA
 
 ---
@@ -650,6 +650,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(app): configure supabase router and service worker`
+
+**Status**: ✅ Complete
 
 ---
 

@@ -229,7 +229,7 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 | INV-09 | P1: Inventário | Design | Implementing |
 | INV-10 | P1: Inventário | Design | Implementing |
 | PWA-01 | P2: PWA | Design | Pending |
-| PWA-02 | P2: PWA | Design | Pending |
+| PWA-02 | P2: PWA | Design | Implementing |
 | PWA-03 | P2: PWA | Design | Pending |
 | NFR-01 | P1: Segurança | Design | Implementing |
 | NFR-02 | P1: Segurança | Design | Implementing |
