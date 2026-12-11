@@ -10,6 +10,8 @@
     "supabase:start": "npx supabase start",
     "supabase:stop": "npx supabase stop",
     "supabase:reset": "npx supabase db reset",
-    "supabase:status": "npx supabase status"
+    "supabase:status": "npx supabase status",
+    "supabase:link": "npx supabase link",
+    "supabase:db:push": "npx supabase db push"
   }
 }
