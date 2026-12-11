@@ -1,0 +1,17 @@
+<div class="shell">
+  <header>
+    <strong class="brand">Controle de Estoque</strong>
+
+    <nav>
+      <a routerLink="/produtos" routerLinkActive="active">Produtos</a>
+      <a routerLink="/categorias" routerLinkActive="active">Categorias</a>
+      <a routerLink="/inventario" routerLinkActive="active">Inventário</a>
+    </nav>
+
+    <button type="button" [disabled]="loading()" (click)="logout()">Sair</button>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+</div>

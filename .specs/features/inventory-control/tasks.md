@@ -27,7 +27,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T12 — ProductsService
 - [x] T13 — InventoryService
 - [x] T14 — página de login
-- [ ] T15 — shell
+- [x] T15 — shell
 - [ ] T16 — página de categorias
 - [ ] T17 — página de produtos
 - [ ] T18 — página de inventário
@@ -513,6 +513,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(shell): add app shell with navigation and logout`
+
+**Status**: ✅ Complete
 
 ---
 
