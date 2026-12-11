@@ -20,7 +20,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T5 — dashboard
 - [x] T6 — produtos
 - [x] T7 — categorias
-- [ ] T8 — inventário
+- [x] T8 — inventário
 
 ---
 

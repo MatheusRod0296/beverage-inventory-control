@@ -167,7 +167,7 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 | UI-14 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
 | UI-15 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
 | UI-16 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
-| UI-17 | P2: Dashboard, CRUDs e feedback | In Design | Pending |
+| UI-17 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
 | UI-18 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
 | UI-19 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
 | UI-20 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
