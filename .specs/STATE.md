@@ -26,4 +26,12 @@
 - **Date**: 2026-12-11
 - **Status**: active
 
+### AD-004
+- **Decision**: Listagens de produtos passam a usar paginação no servidor via Supabase (`select(..., { count: 'exact' })` + `range`), com filtros e ordenação aplicados na query.
+- **Reason**: Evita carregar todos os registros e permite filtros/ordenação consistentes em volume real.
+- **Trade-off**: Cada mudança de filtro/página é um round trip; testes precisam mockar o query builder.
+- **Scope**: Listagem do dashboard.
+- **Date**: 2026-12-11
+- **Status**: active
+
 ## Handoff
