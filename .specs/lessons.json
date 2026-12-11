@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 2,
+  "next_id": 5,
   "lessons": [
     {
       "id": "L-001",
@@ -22,6 +22,60 @@
       ],
       "created": "2026-12-11T19:10:38Z",
       "last_seen": "2026-12-11T19:10:38Z"
+    },
+    {
+      "id": "L-002",
+      "key": "surviving_mutant::assert the inclusive lower boundary of a time window not only values safely inside and outside it",
+      "text": "Assert the inclusive lower boundary of a time window, not only values safely inside and outside it.",
+      "signal": "surviving_mutant",
+      "scope": "data",
+      "status": "candidate",
+      "features": [
+        "dashboard"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "frontend/integration/dashboard.test.ts:87 (DASH-21, mutant M1) (data)"
+      ],
+      "created": "2026-12-11T19:49:17Z",
+      "last_seen": "2026-12-11T19:49:17Z"
+    },
+    {
+      "id": "L-003",
+      "key": "ac_gap::test combined filters together so an and composition regression is caught not each filter in isolation",
+      "text": "Test combined filters together so an AND-composition regression is caught, not each filter in isolation.",
+      "signal": "ac_gap",
+      "scope": "data",
+      "status": "candidate",
+      "features": [
+        "dashboard"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "DASH-11 (data)"
+      ],
+      "created": "2026-12-11T19:49:18Z",
+      "last_seen": "2026-12-11T19:49:18Z"
+    },
+    {
+      "id": "L-004",
+      "key": "ac_gap::assert that clearing a filter removes it and resets to page 1 not only that setting a filter does",
+      "text": "Assert that clearing a filter removes it and resets to page 1, not only that setting a filter does.",
+      "signal": "ac_gap",
+      "scope": "dashboard",
+      "status": "candidate",
+      "features": [
+        "dashboard"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "DASH-12 (dashboard)"
+      ],
+      "created": "2026-12-11T19:49:18Z",
+      "last_seen": "2026-12-11T19:49:18Z"
     }
   ]
 }

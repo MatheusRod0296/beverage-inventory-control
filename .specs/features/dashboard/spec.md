@@ -148,36 +148,36 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| DASH-01 | P1: Acesso e lista paginada | Design | Implementing |
-| DASH-02 | P1: Acesso e lista paginada | Design | Implementing |
-| DASH-03 | P1: Acesso e lista paginada | Design | Implementing |
-| DASH-04 | P1: Acesso e lista paginada | Design | Implementing |
-| DASH-05 | P1: Acesso e lista paginada | Design | Implementing |
-| DASH-06 | P1: Acesso e lista paginada | Design | Implementing |
-| DASH-07 | P1: Acesso e lista paginada | Design | Implementing |
-| DASH-08 | P1: Acesso e lista paginada | Design | Implementing |
-| DASH-09 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-10 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-11 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-12 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-13 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-14 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-15 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-16 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-17 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-18 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-19 | P1: Filtros e ordenação | Design | Implementing |
-| DASH-20 | P1: Card de estoque baixo | Design | Implementing |
-| DASH-21 | P1: Card de estoque baixo | Design | Implementing |
-| DASH-22 | P1: Card de estoque baixo | Design | Implementing |
-| DASH-23 | P1: Card de estoque baixo | Design | Implementing |
-| DASH-24 | P1: Card de estoque baixo | Design | Implementing |
+| DASH-01 | P1: Acesso e lista paginada | Design | Verified |
+| DASH-02 | P1: Acesso e lista paginada | Design | Verified |
+| DASH-03 | P1: Acesso e lista paginada | Design | Verified |
+| DASH-04 | P1: Acesso e lista paginada | Design | Verified |
+| DASH-05 | P1: Acesso e lista paginada | Design | Verified |
+| DASH-06 | P1: Acesso e lista paginada | Design | Verified |
+| DASH-07 | P1: Acesso e lista paginada | Design | Verified |
+| DASH-08 | P1: Acesso e lista paginada | Design | Verified |
+| DASH-09 | P1: Filtros e ordenação | Design | Verified |
+| DASH-10 | P1: Filtros e ordenação | Design | Verified |
+| DASH-11 | P1: Filtros e ordenação | Design | Verified |
+| DASH-12 | P1: Filtros e ordenação | Design | Verified |
+| DASH-13 | P1: Filtros e ordenação | Design | Verified |
+| DASH-14 | P1: Filtros e ordenação | Design | Verified |
+| DASH-15 | P1: Filtros e ordenação | Design | Verified |
+| DASH-16 | P1: Filtros e ordenação | Design | Verified |
+| DASH-17 | P1: Filtros e ordenação | Design | Verified |
+| DASH-18 | P1: Filtros e ordenação | Design | Verified |
+| DASH-19 | P1: Filtros e ordenação | Design | Verified |
+| DASH-20 | P1: Card de estoque baixo | Design | Verified |
+| DASH-21 | P1: Card de estoque baixo | Design | Verified |
+| DASH-22 | P1: Card de estoque baixo | Design | Verified |
+| DASH-23 | P1: Card de estoque baixo | Design | Verified |
+| DASH-24 | P1: Card de estoque baixo | Design | Verified |
 
 **ID format:** `[CATEGORY]-[NUMBER]` (e.g., `AUTH-01`, `CART-03`, `NOTIF-02`)
 
 **Status values:** Pending → In Design → In Tasks → Implementing → Verified
 
-**Coverage:** 24 total, 0 mapped to tasks, 24 unmapped ⚠️
+**Coverage:** 24 total, 0 mapped to tasks, 24 verificados (24 mapped to tasks)
 
 ---
 

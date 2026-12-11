@@ -20,6 +20,24 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: PWA-03 (validation.md) (pwa)
 - last seen: 2026-12-11T19:10:38Z
 
+### L-002 - Assert the inclusive lower boundary of a time window, not only values safely inside and outside it.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: dashboard
+- evidence: frontend/integration/dashboard.test.ts:87 (DASH-21, mutant M1) (data)
+- last seen: 2026-12-11T19:49:17Z
+
+### L-003 - Test combined filters together so an AND-composition regression is caught, not each filter in isolation.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `data` · harmful: 0
+- features: dashboard
+- evidence: DASH-11 (data)
+- last seen: 2026-12-11T19:49:18Z
+
+### L-004 - Assert that clearing a filter removes it and resets to page 1, not only that setting a filter does.
+- signal: `ac_gap` · recurrence: 1 feature(s) · scope: `dashboard` · harmful: 0
+- features: dashboard
+- evidence: DASH-12 (dashboard)
+- last seen: 2026-12-11T19:49:18Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.
