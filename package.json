@@ -6,6 +6,7 @@
     "test": "npm --prefix frontend run test:ci",
     "test:integration": "npm --prefix frontend run test:integration",
     "build": "npm --prefix frontend run build",
+    "start:remote": "npm --prefix frontend run start:remote",
     "verify": "npm run build && npm test && npm run test:integration",
     "supabase:start": "npx supabase start",
     "supabase:stop": "npx supabase stop",

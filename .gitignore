@@ -2,6 +2,7 @@ node_modules/
 frontend/.angular/
 frontend/dist/
 frontend/dev-server.log
+frontend/src/environments/environment.remote.ts
 supabase/.temp/
 supabase/.branches/
 .env
