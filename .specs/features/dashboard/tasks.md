@@ -20,7 +20,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T5 — página do dashboard
 - [x] T6 — rota /dashboard
 - [x] T7 — redirecionamento pós-login
-- [ ] T8 — navegação do shell
+- [x] T8 — navegação do shell
 
 ---
 

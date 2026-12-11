@@ -28,13 +28,14 @@ describe('ShellPage', () => {
     const fixture = createPage();
     const element = fixture.nativeElement as HTMLElement;
 
+    expect(element.querySelector('nav')?.textContent).toContain('Dashboard');
     expect(element.querySelector('nav')?.textContent).toContain('Produtos');
     expect(element.querySelector('nav')?.textContent).toContain('Categorias');
     expect(element.querySelector('nav')?.textContent).toContain('Inventário');
     const links = Array.from(element.querySelectorAll('nav a')).map((link) =>
       link.getAttribute('href'),
     );
-    expect(links).toEqual(['/products', '/categories', '/inventory']);
+    expect(links).toEqual(['/dashboard', '/products', '/categories', '/inventory']);
     expect(element.querySelector('router-outlet')).toBeTruthy();
     expect(element.querySelector('button')?.textContent).toContain('Sair');
   });
