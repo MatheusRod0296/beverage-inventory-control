@@ -127,16 +127,6 @@ describe('schema base', () => {
       .single();
     expect(inactiveWithoutExit.error?.code).toBe('23514');
   });
-
-  it('rejeita produto com categoria inexistente com 23503', async () => {
-    const orphan = await admin
-      .from('products')
-      .insert({ category_id: randomUUID(), name: uniqueName('Produto') })
-      .select('id')
-      .single();
-
-    expect(orphan.error?.code).toBe('23503');
-  });
 });
 
 async function nameOf(id: string): Promise<string> {

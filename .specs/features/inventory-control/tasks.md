@@ -16,7 +16,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T1 — harness de integração e scripts
 - [x] T2 — schema base e view de estoque
 - [x] T3 — RLS e grants
-- [ ] T4 — triggers de guarda
+- [x] T4 — triggers de guarda
 - [ ] T5 — RPCs de estoque
 - [ ] T6 — modelos e validadores
 - [ ] T7 — mapeamento de erros
@@ -210,6 +210,8 @@ T19 → T20 → T21
 **Gate**: Full
 
 **Commit**: `feat(db): guard category deletion and product category`
+
+**Status**: ✅ Complete
 
 ---
 
