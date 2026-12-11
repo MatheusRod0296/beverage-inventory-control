@@ -9,7 +9,31 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/inventory-control/design.md`
-**Status**: Approved
+**Status**: In Progress
+
+## Progress
+
+- [x] T1 — harness de integração e scripts
+- [ ] T2 — schema base e view de estoque
+- [ ] T3 — RLS e grants
+- [ ] T4 — triggers de guarda
+- [ ] T5 — RPCs de estoque
+- [ ] T6 — modelos e validadores
+- [ ] T7 — mapeamento de erros
+- [ ] T8 — provider Supabase
+- [ ] T9 — AuthService
+- [ ] T10 — guards
+- [ ] T11 — CategoriesService
+- [ ] T12 — ProductsService
+- [ ] T13 — InventoryService
+- [ ] T14 — página de login
+- [ ] T15 — shell
+- [ ] T16 — página de categorias
+- [ ] T17 — página de produtos
+- [ ] T18 — página de inventário
+- [ ] T19 — rotas e shell raiz
+- [ ] T20 — providers da aplicação
+- [ ] T21 — assets PWA
 
 ---
 
@@ -106,6 +130,8 @@ T19 → T20 → T21
 **Gate**: Full
 
 **Commit**: `chore(test): add integration harness and root scripts`
+
+**Status**: ✅ Complete
 
 ---
 

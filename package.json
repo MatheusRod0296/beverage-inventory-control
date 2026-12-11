@@ -1,0 +1,15 @@
+{
+  "name": "inventory-control",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npm --prefix frontend run test:ci",
+    "test:integration": "npm --prefix frontend run test:integration",
+    "build": "npm --prefix frontend run build",
+    "verify": "npm run build && npm test && npm run test:integration",
+    "supabase:start": "npx supabase start",
+    "supabase:stop": "npx supabase stop",
+    "supabase:reset": "npx supabase db reset",
+    "supabase:status": "npx supabase status"
+  }
+}

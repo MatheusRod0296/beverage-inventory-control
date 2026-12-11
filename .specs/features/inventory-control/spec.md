@@ -236,7 +236,7 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 | NFR-03 | P1: Segurança | Design | Pending |
 | NFR-04 | P1: Segurança | Design | Pending |
 | NFR-05 | P1: Segurança | Design | Pending |
-| NFR-06 | P1: Segurança | Design | Pending |
+| NFR-06 | P1: Segurança | Design | Implementing |
 
 **Coverage:** 46 total, 0 mapped to tasks (tasks ainda não criadas), 46 pendentes.
 
