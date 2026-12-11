@@ -1,76 +1,125 @@
-<section class="page">
-  <header class="page-header">
-    <h2>Produtos</h2>
-    <button type="button" (click)="startCreate()">Novo produto</button>
-  </header>
+<section class="products">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="h4 mb-0">Produtos</h2>
+    <button type="button" class="btn btn-primary" (click)="startCreate()">
+      <i class="bi bi-plus-lg me-1"></i>
+      Novo produto
+    </button>
+  </div>
 
-  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
-    <label for="product-category">Categoria</label>
-    <select id="product-category" formControlName="category_id">
-      <option value="">Selecione uma categoria</option>
-      @for (category of categories(); track category.id) {
-        <option [value]="category.id">{{ category.name }}</option>
-      }
-    </select>
-    @if (form.controls.category_id.touched && form.controls.category_id.invalid) {
-      <p class="field-error">Selecione uma categoria.</p>
-    }
+  <div class="card mb-3">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="product-category">Categoria</label>
+            <select id="product-category" class="form-select" formControlName="category_id">
+              <option value="">Selecione uma categoria</option>
+              @for (category of categories(); track category.id) {
+                <option [value]="category.id">{{ category.name }}</option>
+              }
+            </select>
+            @if (form.controls.category_id.touched && form.controls.category_id.invalid) {
+              <div class="form-text text-danger field-error">Selecione uma categoria.</div>
+            }
+          </div>
 
-    <label for="product-name">Nome</label>
-    <input id="product-name" type="text" formControlName="name" maxlength="120" />
-    @if (form.controls.name.touched && form.controls.name.invalid) {
-      <p class="field-error">Informe o nome do produto.</p>
-    }
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="product-name">Nome</label>
+            <input id="product-name" class="form-control" type="text" formControlName="name" maxlength="120" />
+            @if (form.controls.name.touched && form.controls.name.invalid) {
+              <div class="form-text text-danger field-error">Informe o nome do produto.</div>
+            }
+          </div>
 
-    <label for="product-description">Descrição</label>
-    <textarea id="product-description" formControlName="description" rows="3" maxlength="500"></textarea>
+          <div class="col-12 col-md-4">
+            <label class="form-label" for="product-description">Descrição</label>
+            <textarea id="product-description" class="form-control" formControlName="description" rows="1" maxlength="500"></textarea>
+          </div>
+        </div>
 
-    @if (formError()) {
-      <p class="error" role="alert">{{ formError() }}</p>
-    }
+        @if (formError()) {
+          <div class="alert alert-danger py-2 mt-3 mb-0" role="alert">{{ formError() }}</div>
+        }
 
-    <div class="actions">
-      <button type="submit" [disabled]="saving()">
-        {{ editingId() ? 'Salvar alterações' : 'Adicionar produto' }}
-      </button>
-      @if (editingId()) {
-        <button type="button" class="secondary" (click)="cancelEdit()">Cancelar</button>
-      }
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            @if (saving()) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            }
+            {{ editingId() ? 'Salvar alterações' : 'Adicionar produto' }}
+          </button>
+          @if (editingId()) {
+            <button type="button" class="btn btn-outline-secondary" (click)="cancelEdit()">
+              Cancelar
+            </button>
+          }
+        </div>
+      </form>
     </div>
-  </form>
+  </div>
 
   @if (loading()) {
-    <p>Carregando produtos...</p>
+    <p class="text-secondary">
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      Carregando produtos...
+    </p>
   }
 
   @if (error()) {
-    <p class="error" role="alert">{{ error() }}</p>
+    <div class="alert alert-danger py-2" role="alert">{{ error() }}</div>
   }
 
-  <ul class="list">
-    @for (product of products(); track product.id) {
-      <li>
-        <div class="info">
-          <strong>{{ product.name }}</strong>
-          <span>{{ product.category_name }} · Estoque: {{ product.quantity_total }}</span>
-          @if (product.description) {
-            <span>{{ product.description }}</span>
-          }
-        </div>
-        <div class="row-actions">
-          <button type="button" class="secondary" (click)="startEdit(product)">Editar</button>
-          <button
-            type="button"
-            class="danger"
-            [disabled]="deletingId() === product.id"
-            (click)="remove(product)"
-          >
-            Excluir
-          </button>
-        </div>
-      </li>
-    } @empty {
-      <li class="empty">Nenhum produto cadastrado.</li>
-    }
-  </ul>
+  <div class="table-responsive list">
+    <table class="table align-middle bg-white">
+      <thead>
+        <tr>
+          <th scope="col">Produto</th>
+          <th scope="col">Categoria</th>
+          <th scope="col" class="text-center">Estoque</th>
+          <th scope="col" class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products(); track product.id) {
+          <tr>
+            <td>
+              <strong>{{ product.name }}</strong>
+              @if (product.description) {
+                <div class="text-secondary small">{{ product.description }}</div>
+              }
+            </td>
+            <td>{{ product.category_name }}</td>
+            <td class="text-center">
+              <span class="badge text-bg-primary">{{ product.quantity_total }}</span>
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="startEdit(product)">
+                  <i class="bi bi-pencil"></i>
+                  <span class="visually-hidden">Editar {{ product.name }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  [disabled]="deletingId() === product.id"
+                  (click)="remove(product)"
+                >
+                  <i class="bi bi-trash"></i>
+                  <span class="visually-hidden">Excluir {{ product.name }}</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4" class="text-center text-secondary py-4 empty">
+              <i class="bi bi-inbox fs-3 d-block mb-1"></i>
+              Nenhum produto cadastrado.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 </section>

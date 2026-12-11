@@ -70,7 +70,7 @@ describe('ProductsPage', () => {
     const list = fixture.nativeElement.querySelector('.list') as HTMLElement;
     expect(list.textContent).toContain('Água 500ml');
     expect(list.textContent).toContain('Bebidas');
-    expect(list.textContent).toContain('Estoque: 5');
+    expect(list.querySelector('.badge')?.textContent).toContain('5');
   });
 
   it('exige categoria no cadastro', async () => {

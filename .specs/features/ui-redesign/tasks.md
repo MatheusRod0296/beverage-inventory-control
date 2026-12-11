@@ -18,7 +18,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T3 — shell e navegação responsiva
 - [x] T4 — login centralizado
 - [x] T5 — dashboard
-- [ ] T6 — produtos
+- [x] T6 — produtos
 - [ ] T7 — categorias
 - [ ] T8 — inventário
 
@@ -258,6 +258,8 @@ Execution is strictly sequential. This feature has 8 tasks and fits a single bat
 **Gate**: quick
 
 **Commit**: `style(products): apply card and table layout`
+
+**Status**: ✅ Complete
 
 ---
 
