@@ -175,6 +175,15 @@ describe('ProductsService.search', () => {
     expect(builder.ilike).toHaveBeenCalledWith('name', '%água%');
   });
 
+  it('aplica filtros de categoria e nome em conjunto', async () => {
+    const service = createService({ data: [], count: 0, error: null });
+
+    await service.search({ page: 1, categoryId: 'cat-1', name: 'água' });
+
+    expect(builder.eq).toHaveBeenCalledWith('category_id', 'cat-1');
+    expect(builder.ilike).toHaveBeenCalledWith('name', '%água%');
+  });
+
   it('ordena por categoria com desempate por nome', async () => {
     const service = createService({ data: [], count: 0, error: null });
 

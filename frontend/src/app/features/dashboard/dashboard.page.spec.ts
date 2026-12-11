@@ -102,6 +102,19 @@ describe('DashboardPage', () => {
     expect(search.mock.calls.at(-1)?.[0]).toMatchObject({ page: 1, name: 'água' });
   });
 
+  it('ao limpar o nome remove o filtro e volta para a página 1', async () => {
+    const fixture = createPage({ total: 25 });
+    const component = fixture.componentInstance;
+    await component.init();
+    await component.applyName('água');
+    await component.goToPage(2);
+
+    await component.applyName('');
+
+    expect(component.page()).toBe(1);
+    expect(search.mock.calls.at(-1)?.[0]).toMatchObject({ page: 1, name: '' });
+  });
+
   it('ao trocar a ordenação volta para a página 1', async () => {
     const fixture = createPage({ total: 25 });
     const component = fixture.componentInstance;
