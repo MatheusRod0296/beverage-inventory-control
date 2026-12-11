@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CategoriesService } from '../../data/categories.service';
-import { DashboardService } from '../../data/dashboard.service';
+import { DashboardService, type LowStockWindow } from '../../data/dashboard.service';
 import { InventoryService } from '../../data/inventory.service';
 import { ProductsService } from '../../data/products.service';
 import { describeError } from '../../domain/errors';
@@ -38,6 +38,7 @@ export class DashboardPage implements OnInit {
   readonly lowStock = signal<LowStockProduct[]>([]);
   readonly lowStockLoading = signal(false);
   readonly lowStockError = signal<string | null>(null);
+  readonly lowStockWindow = signal<LowStockWindow>('24h');
 
   readonly busyItems = signal<Record<string, boolean>>({});
   readonly itemErrors = signal<Record<string, string | null>>({});
@@ -91,7 +92,7 @@ export class DashboardPage implements OnInit {
     this.lowStockError.set(null);
 
     try {
-      this.lowStock.set(await this.dashboardService.lowStock(LOW_STOCK_LIMIT));
+      this.lowStock.set(await this.dashboardService.lowStock(this.lowStockWindow(), LOW_STOCK_LIMIT));
     } catch (error) {
       this.lowStockError.set(describeError(error, 'Não foi possível carregar o estoque baixo.'));
     } finally {
@@ -100,6 +101,11 @@ export class DashboardPage implements OnInit {
   }
 
   async refreshLowStock(): Promise<void> {
+    await this.loadLowStock();
+  }
+
+  async changeLowStockWindow(window: LowStockWindow): Promise<void> {
+    this.lowStockWindow.set(window);
     await this.loadLowStock();
   }
 

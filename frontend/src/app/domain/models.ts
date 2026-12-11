@@ -44,7 +44,7 @@ export interface LowStockProduct {
   category_id: string;
   category_name: string;
   quantity_total: number;
-  last_exit_date: string;
+  last_exit_date: string | null;
 }
 
 export interface InventoryItem {

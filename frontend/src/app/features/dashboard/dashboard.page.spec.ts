@@ -381,6 +381,44 @@ describe('DashboardPage', () => {
     expect(button.querySelector('i.bi-arrow-clockwise')).toBeTruthy();
   });
 
+  it('carrega o card no período padrão de 24 horas', async () => {
+    const fixture = createPage();
+    const component = fixture.componentInstance;
+    lowStock.mockClear();
+
+    await component.loadLowStock();
+
+    expect(component.lowStockWindow()).toBe('24h');
+    expect(lowStock).toHaveBeenCalledWith('24h', 10);
+  });
+
+  it('alterna o período do card para sem tempo definido e recarrega', async () => {
+    const fixture = createPage({ lowStockItems: [lowStockItem] });
+    const component = fixture.componentInstance;
+    await component.init();
+    const everyProduct: LowStockProduct = { ...lowStockItem, last_exit_date: null };
+    lowStock.mockResolvedValue([everyProduct]);
+    lowStock.mockClear();
+
+    await component.changeLowStockWindow('all');
+    fixture.detectChanges();
+
+    expect(component.lowStockWindow()).toBe('all');
+    expect(lowStock).toHaveBeenCalledWith('all', 10);
+    expect(component.lowStock()).toEqual([everyProduct]);
+  });
+
+  it('oferece as opções de período no card', async () => {
+    const fixture = createPage();
+    await fixture.componentInstance.init();
+    fixture.detectChanges();
+
+    const options = Array.from(
+      fixture.nativeElement.querySelectorAll('#lowstock-window option'),
+    ) as HTMLOptionElement[];
+    expect(options.map((option) => option.value)).toEqual(['24h', 'all']);
+  });
+
   it('renderiza as setas com rótulos acessíveis em pt-BR', async () => {
     const fixture = createPage({ items: [product], total: 1 });
     await fixture.componentInstance.init();

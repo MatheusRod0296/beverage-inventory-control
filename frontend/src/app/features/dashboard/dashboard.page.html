@@ -134,15 +134,28 @@
               <i class="bi bi-exclamation-triangle me-1"></i>
               Estoque baixo
             </h3>
-            <button
-              type="button"
-              class="btn btn-sm btn-outline-secondary"
-              aria-label="Atualizar notificações de estoque"
-              [disabled]="lowStockLoading()"
-              (click)="refreshLowStock()"
-            >
-              <i class="bi bi-arrow-clockwise"></i>
-            </button>
+            <div class="d-flex align-items-center gap-2">
+              <label class="visually-hidden" for="lowstock-window">Período do estoque baixo</label>
+              <select
+                id="lowstock-window"
+                class="form-select form-select-sm"
+                [value]="lowStockWindow()"
+                [disabled]="lowStockLoading()"
+                (change)="changeLowStockWindow($any($event.target).value)"
+              >
+                <option value="24h">24 horas</option>
+                <option value="all">Sem tempo definido</option>
+              </select>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                aria-label="Atualizar notificações de estoque"
+                [disabled]="lowStockLoading()"
+                (click)="refreshLowStock()"
+              >
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
+            </div>
           </div>
 
           @if (lowStockLoading()) {
