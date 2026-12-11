@@ -52,11 +52,36 @@
       <ul class="list">
         @for (product of items(); track product.id) {
           <li>
-            <div class="info">
-              <strong>{{ product.name }}</strong>
-              <span>{{ product.category_name }}</span>
+            <div class="row-main">
+              <div class="info">
+                <strong>{{ product.name }}</strong>
+                <span>{{ product.category_name }}</span>
+              </div>
+              <span class="quantity">{{ product.quantity_total }}</span>
+              <div class="row-actions">
+                <button
+                  type="button"
+                  class="quick"
+                  [attr.aria-label]="'Aumentar estoque de ' + product.name"
+                  [disabled]="isBusy(product.id)"
+                  (click)="quickIncrease(product)"
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  class="quick"
+                  [attr.aria-label]="'Diminuir estoque de ' + product.name"
+                  [disabled]="isBusy(product.id)"
+                  (click)="quickDecrease(product)"
+                >
+                  ↓
+                </button>
+              </div>
             </div>
-            <span class="quantity">{{ product.quantity_total }}</span>
+            @if (itemError(product.id); as message) {
+              <p class="error" role="alert">{{ message }}</p>
+            }
           </li>
         } @empty {
           <li class="empty">Nenhum produto encontrado.</li>

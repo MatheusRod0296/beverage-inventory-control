@@ -88,6 +88,32 @@ h3 {
   background: #ffffff;
 }
 
+.list li {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.row-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.row-main .info {
+  flex: 1;
+}
+
+.row-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+button.quick {
+  padding: 0.2rem 0.55rem;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
 .info {
   display: grid;
   gap: 0.15rem;

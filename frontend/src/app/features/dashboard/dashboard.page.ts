@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CategoriesService } from '../../data/categories.service';
 import { DashboardService } from '../../data/dashboard.service';
+import { InventoryService } from '../../data/inventory.service';
 import { ProductsService } from '../../data/products.service';
 import { describeError } from '../../domain/errors';
 import type { Category, LowStockProduct, ProductSort, ProductStock } from '../../domain/models';
@@ -18,6 +19,7 @@ export class DashboardPage implements OnInit {
   private readonly productsService = inject(ProductsService);
   private readonly categoriesService = inject(CategoriesService);
   private readonly dashboardService = inject(DashboardService);
+  private readonly inventoryService = inject(InventoryService);
 
   readonly items = signal<ProductStock[]>([]);
   readonly total = signal(0);
@@ -36,6 +38,9 @@ export class DashboardPage implements OnInit {
   readonly lowStock = signal<LowStockProduct[]>([]);
   readonly lowStockLoading = signal(false);
   readonly lowStockError = signal<string | null>(null);
+
+  readonly busyItems = signal<Record<string, boolean>>({});
+  readonly itemErrors = signal<Record<string, string | null>>({});
 
   ngOnInit(): void {
     void this.init();
@@ -120,5 +125,64 @@ export class DashboardPage implements OnInit {
 
     this.page.set(Math.min(page, this.totalPages()));
     await this.load();
+  }
+
+  isBusy(productId: string): boolean {
+    return this.busyItems()[productId] === true;
+  }
+
+  itemError(productId: string): string | null {
+    return this.itemErrors()[productId] ?? null;
+  }
+
+  async quickIncrease(product: ProductStock): Promise<void> {
+    await this.quickMove(product, 'increase');
+  }
+
+  async quickDecrease(product: ProductStock): Promise<void> {
+    if (product.quantity_total <= 0) {
+      return;
+    }
+
+    await this.quickMove(product, 'decrease');
+  }
+
+  private async quickMove(product: ProductStock, direction: 'increase' | 'decrease'): Promise<void> {
+    if (this.isBusy(product.id)) {
+      return;
+    }
+
+    const previous = product.quantity_total;
+    this.setItemError(product.id, null);
+    this.setBusy(product.id, true);
+    this.updateItemQuantity(product.id, direction === 'increase' ? previous + 1 : previous - 1);
+
+    try {
+      const total =
+        direction === 'increase'
+          ? await this.inventoryService.increase(product.id, 1)
+          : await this.inventoryService.decrease(product.id, 1);
+
+      this.updateItemQuantity(product.id, total);
+    } catch (error) {
+      this.updateItemQuantity(product.id, previous);
+      this.setItemError(product.id, describeError(error, 'Não foi possível atualizar o estoque.'));
+    } finally {
+      this.setBusy(product.id, false);
+    }
+  }
+
+  private updateItemQuantity(productId: string, quantity: number): void {
+    this.items.update((items) =>
+      items.map((item) => (item.id === productId ? { ...item, quantity_total: quantity } : item)),
+    );
+  }
+
+  private setBusy(productId: string, busy: boolean): void {
+    this.busyItems.update((map) => ({ ...map, [productId]: busy }));
+  }
+
+  private setItemError(productId: string, message: string | null): void {
+    this.itemErrors.update((map) => ({ ...map, [productId]: message }));
   }
 }

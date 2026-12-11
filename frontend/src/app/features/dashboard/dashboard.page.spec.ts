@@ -2,6 +2,7 @@ import { TestBed, type ComponentFixture } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CategoriesService } from '../../data/categories.service';
 import { DashboardService } from '../../data/dashboard.service';
+import { InventoryService } from '../../data/inventory.service';
 import { ProductsService } from '../../data/products.service';
 import type { Category, LowStockProduct, ProductStock } from '../../domain/models';
 import { DashboardPage } from './dashboard.page';
@@ -37,6 +38,8 @@ const lowStockItem: LowStockProduct = {
 let search: ReturnType<typeof vi.fn>;
 let listCategories: ReturnType<typeof vi.fn>;
 let lowStock: ReturnType<typeof vi.fn>;
+let increase: ReturnType<typeof vi.fn>;
+let decrease: ReturnType<typeof vi.fn>;
 
 function createPage(options: {
   items?: ProductStock[];
@@ -46,6 +49,8 @@ function createPage(options: {
   search = vi.fn(async () => ({ items: options.items ?? [], total: options.total ?? 0 }));
   listCategories = vi.fn(async () => [category]);
   lowStock = vi.fn(async () => options.lowStockItems ?? []);
+  increase = vi.fn(async () => 1);
+  decrease = vi.fn(async () => 0);
 
   TestBed.configureTestingModule({
     imports: [DashboardPage],
@@ -53,6 +58,7 @@ function createPage(options: {
       { provide: ProductsService, useValue: { search } },
       { provide: CategoriesService, useValue: { list: listCategories } },
       { provide: DashboardService, useValue: { lowStock } },
+      { provide: InventoryService, useValue: { increase, decrease } },
     ],
   });
 
@@ -227,5 +233,135 @@ describe('DashboardPage', () => {
     expect(fixture.nativeElement.querySelector('.card .empty')?.textContent).toContain(
       'Nenhuma movimentação recente.',
     );
+  });
+
+  it('soma 1 de forma otimista e adota o total do servidor', async () => {
+    const fixture = createPage({ items: [{ ...product, quantity_total: 2 }], total: 1 });
+    const component = fixture.componentInstance;
+    await component.init();
+    let resolveIncrease!: (total: number) => void;
+    increase.mockReturnValue(new Promise<number>((resolve) => (resolveIncrease = resolve)));
+
+    const pending = component.quickIncrease(component.items()[0]);
+    fixture.detectChanges();
+
+    expect(component.items()[0].quantity_total).toBe(3);
+    expect(increase).toHaveBeenCalledWith('prod-1', 1);
+
+    resolveIncrease(5);
+    await pending;
+    expect(component.items()[0].quantity_total).toBe(5);
+  });
+
+  it('subtrai 1 de forma otimista e adota o total do servidor', async () => {
+    const fixture = createPage({ items: [{ ...product, quantity_total: 4 }], total: 1 });
+    const component = fixture.componentInstance;
+    await component.init();
+    let resolveDecrease!: (total: number) => void;
+    decrease.mockReturnValue(new Promise<number>((resolve) => (resolveDecrease = resolve)));
+
+    const pending = component.quickDecrease(component.items()[0]);
+    fixture.detectChanges();
+
+    expect(component.items()[0].quantity_total).toBe(3);
+    expect(decrease).toHaveBeenCalledWith('prod-1', 1);
+
+    resolveDecrease(2);
+    await pending;
+    expect(component.items()[0].quantity_total).toBe(2);
+  });
+
+  it('bloqueia a saída com estoque zero sem chamar o serviço', async () => {
+    const fixture = createPage({ items: [{ ...product, quantity_total: 0 }], total: 1 });
+    const component = fixture.componentInstance;
+    await component.init();
+
+    await component.quickDecrease(component.items()[0]);
+
+    expect(decrease).not.toHaveBeenCalled();
+    expect(component.items()[0].quantity_total).toBe(0);
+  });
+
+  it('reverte o item e mostra erro inline quando a movimentação falha', async () => {
+    const fixture = createPage({ items: [{ ...product, quantity_total: 2 }], total: 1 });
+    const component = fixture.componentInstance;
+    await component.init();
+    decrease.mockRejectedValue(new Error('Estoque insuficiente. Disponível: 1.'));
+
+    await component.quickDecrease(component.items()[0]);
+    fixture.detectChanges();
+
+    expect(component.items()[0].quantity_total).toBe(2);
+    expect(fixture.nativeElement.querySelector('.list [role="alert"]')?.textContent).toContain(
+      'Estoque insuficiente. Disponível: 1.',
+    );
+  });
+
+  it('desabilita as setas do item durante a requisição', async () => {
+    const fixture = createPage({ items: [{ ...product, quantity_total: 2 }], total: 1 });
+    const component = fixture.componentInstance;
+    await component.init();
+    let resolveIncrease!: (total: number) => void;
+    increase.mockReturnValue(new Promise<number>((resolve) => (resolveIncrease = resolve)));
+
+    const pending = component.quickIncrease(component.items()[0]);
+    fixture.detectChanges();
+
+    const buttons = fixture.nativeElement.querySelectorAll('.list .row-actions button');
+    expect((buttons[0] as HTMLButtonElement).disabled).toBe(true);
+    expect((buttons[1] as HTMLButtonElement).disabled).toBe(true);
+
+    resolveIncrease(3);
+    await pending;
+    fixture.detectChanges();
+    expect((buttons[0] as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('processa itens diferentes de forma independente', async () => {
+    const other: ProductStock = { ...product, id: 'prod-2', name: 'Suco de laranja' };
+    const fixture = createPage({ items: [product, other], total: 2 });
+    const component = fixture.componentInstance;
+    await component.init();
+    let resolveIncrease!: (total: number) => void;
+    increase.mockReturnValue(new Promise<number>((resolve) => (resolveIncrease = resolve)));
+
+    const pending = component.quickIncrease(component.items()[0]);
+    fixture.detectChanges();
+
+    const rows = fixture.nativeElement.querySelectorAll('.list > li');
+    const firstButtons = rows[0].querySelectorAll('.row-actions button');
+    const secondButtons = rows[1].querySelectorAll('.row-actions button');
+    expect((firstButtons[0] as HTMLButtonElement).disabled).toBe(true);
+    expect((secondButtons[0] as HTMLButtonElement).disabled).toBe(false);
+
+    resolveIncrease(6);
+    await pending;
+  });
+
+  it('não recarrega o card de estoque baixo na movimentação rápida', async () => {
+    const fixture = createPage({
+      items: [{ ...product, quantity_total: 2 }],
+      total: 1,
+      lowStockItems: [lowStockItem],
+    });
+    const component = fixture.componentInstance;
+    await component.init();
+    lowStock.mockClear();
+
+    await component.quickIncrease(component.items()[0]);
+
+    expect(lowStock).not.toHaveBeenCalled();
+    expect(component.lowStock()).toEqual([lowStockItem]);
+  });
+
+  it('renderiza as setas com rótulos acessíveis em pt-BR', async () => {
+    const fixture = createPage({ items: [product], total: 1 });
+    await fixture.componentInstance.init();
+    fixture.detectChanges();
+
+    const buttons = fixture.nativeElement.querySelectorAll('.list .row-actions button');
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0].getAttribute('aria-label')).toContain('Aumentar estoque de Água 500ml');
+    expect(buttons[1].getAttribute('aria-label')).toContain('Diminuir estoque de Água 500ml');
   });
 });
