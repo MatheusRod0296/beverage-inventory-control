@@ -161,9 +161,9 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 | UI-08 | P1: Shell e navegação responsiva | In Design | Implementing |
 | UI-09 | P1: Shell e navegação responsiva | In Design | Implementing |
 | UI-10 | P1: Shell e navegação responsiva | In Design | Implementing |
-| UI-11 | P1: Login centralizado | In Design | Pending |
-| UI-12 | P1: Login centralizado | In Design | Pending |
-| UI-13 | P1: Login centralizado | In Design | Pending |
+| UI-11 | P1: Login centralizado | In Design | Implementing |
+| UI-12 | P1: Login centralizado | In Design | Implementing |
+| UI-13 | P1: Login centralizado | In Design | Implementing |
 | UI-14 | P2: Dashboard, CRUDs e feedback | In Design | Pending |
 | UI-15 | P2: Dashboard, CRUDs e feedback | In Design | Pending |
 | UI-16 | P2: Dashboard, CRUDs e feedback | In Design | Pending |

@@ -16,7 +16,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T1 — dependências de UI
 - [x] T2 — estilos globais e tema
 - [x] T3 — shell e navegação responsiva
-- [ ] T4 — login centralizado
+- [x] T4 — login centralizado
 - [ ] T5 — dashboard
 - [ ] T6 — produtos
 - [ ] T7 — categorias
@@ -199,6 +199,8 @@ Execution is strictly sequential. This feature has 8 tasks and fits a single bat
 **Gate**: quick
 
 **Commit**: `style(login): center login card with icons`
+
+**Status**: ✅ Complete
 
 ---
 
