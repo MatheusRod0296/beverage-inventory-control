@@ -1,9 +1,11 @@
 {
-  "name": "frontend",
-  "short_name": "frontend",
+  "name": "Controle de Estoque",
+  "short_name": "Estoque",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
+  "theme_color": "#1f6feb",
+  "background_color": "#ffffff",
   "icons": [
     {
       "src": "icons/icon-72x72.png",

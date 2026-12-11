@@ -33,7 +33,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T18 — página de inventário
 - [x] T19 — rotas e shell raiz
 - [x] T20 — providers da aplicação
-- [ ] T21 — assets PWA
+- [x] T21 — assets PWA
 
 ---
 
@@ -677,6 +677,8 @@ T19 → T20 → T21
 **Gate**: Build
 
 **Commit**: `feat(pwa): verify installable manifest and service worker assets`
+
+**Status**: ✅ Complete
 
 ---
 
