@@ -14,7 +14,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ## Progress
 
 - [x] T1 — harness de integração e scripts
-- [ ] T2 — schema base e view de estoque
+- [x] T2 — schema base e view de estoque
 - [ ] T3 — RLS e grants
 - [ ] T4 — triggers de guarda
 - [ ] T5 — RPCs de estoque
@@ -141,7 +141,7 @@ T19 → T20 → T21
 **Where**: `supabase/migrations/20261211000000_schema.sql`
 **Depends on**: T1
 **Reuses**: `gen_random_uuid()` do pgcrypto
-**Requirement**: CAT-01, CAT-04, CAT-09, PROD-01, PROD-02, PROD-06, PROD-07, INV-10, NFR-03
+**Requirement**: CAT-04, CAT-09, PROD-01, PROD-02, PROD-06, PROD-07, NFR-03
 
 **Tools**:
 - MCP: NONE
@@ -157,6 +157,8 @@ T19 → T20 → T21
 **Gate**: Full
 
 **Commit**: `feat(db): add inventory schema and stock view`
+
+**Status**: ✅ Complete
 
 ---
 
