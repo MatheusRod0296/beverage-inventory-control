@@ -199,7 +199,7 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 | AUTH-06 | P1: Autenticação | Design | Implementing |
 | AUTH-07 | P1: Autenticação | Design | Implementing |
 | AUTH-08 | P1: Autenticação | Design | Implementing |
-| AUTH-09 | P1: Autenticação | Design | Pending |
+| AUTH-09 | P1: Autenticação | Design | Implementing |
 | AUTH-10 | P1: Autenticação | Design | Implementing |
 | CAT-01 | P1: Categorias | Design | Implementing |
 | CAT-02 | P1: Categorias | Design | Implementing |
