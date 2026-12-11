@@ -1,64 +1,106 @@
-<section class="page">
-  <header class="page-header">
-    <h2>Categorias</h2>
-    <button type="button" (click)="startCreate()">Nova categoria</button>
-  </header>
+<section class="categories">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="h4 mb-0">Categorias</h2>
+    <button type="button" class="btn btn-primary" (click)="startCreate()">
+      <i class="bi bi-plus-lg me-1"></i>
+      Nova categoria
+    </button>
+  </div>
 
-  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
-    <label for="category-name">Nome</label>
-    <input id="category-name" type="text" formControlName="name" maxlength="120" />
-    @if (form.controls.name.touched && form.controls.name.invalid) {
-      <p class="field-error">Informe o nome da categoria.</p>
-    }
+  <div class="card mb-3">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="category-name">Nome</label>
+            <input id="category-name" class="form-control" type="text" formControlName="name" maxlength="120" />
+            @if (form.controls.name.touched && form.controls.name.invalid) {
+              <div class="form-text text-danger field-error">Informe o nome da categoria.</div>
+            }
+          </div>
 
-    <label for="category-description">Descrição</label>
-    <textarea id="category-description" formControlName="description" rows="3" maxlength="500"></textarea>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="category-description">Descrição</label>
+            <textarea id="category-description" class="form-control" formControlName="description" rows="1" maxlength="500"></textarea>
+          </div>
+        </div>
 
-    @if (formError()) {
-      <p class="error" role="alert">{{ formError() }}</p>
-    }
+        @if (formError()) {
+          <div class="alert alert-danger py-2 mt-3 mb-0" role="alert">{{ formError() }}</div>
+        }
 
-    <div class="actions">
-      <button type="submit" [disabled]="saving()">
-        {{ editingId() ? 'Salvar alterações' : 'Adicionar categoria' }}
-      </button>
-      @if (editingId()) {
-        <button type="button" class="secondary" (click)="cancelEdit()">Cancelar</button>
-      }
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            @if (saving()) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            }
+            {{ editingId() ? 'Salvar alterações' : 'Adicionar categoria' }}
+          </button>
+          @if (editingId()) {
+            <button type="button" class="btn btn-outline-secondary" (click)="cancelEdit()">
+              Cancelar
+            </button>
+          }
+        </div>
+      </form>
     </div>
-  </form>
+  </div>
 
   @if (loading()) {
-    <p>Carregando categorias...</p>
+    <p class="text-secondary">
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      Carregando categorias...
+    </p>
   }
 
   @if (error()) {
-    <p class="error" role="alert">{{ error() }}</p>
+    <div class="alert alert-danger py-2" role="alert">{{ error() }}</div>
   }
 
-  <ul class="list">
-    @for (category of categories(); track category.id) {
-      <li>
-        <div class="info">
-          <strong>{{ category.name }}</strong>
-          @if (category.description) {
-            <span>{{ category.description }}</span>
-          }
-        </div>
-        <div class="row-actions">
-          <button type="button" class="secondary" (click)="startEdit(category)">Editar</button>
-          <button
-            type="button"
-            class="danger"
-            [disabled]="deletingId() === category.id"
-            (click)="remove(category)"
-          >
-            Excluir
-          </button>
-        </div>
-      </li>
-    } @empty {
-      <li class="empty">Nenhuma categoria cadastrada.</li>
-    }
-  </ul>
+  <div class="table-responsive list">
+    <table class="table align-middle bg-white">
+      <thead>
+        <tr>
+          <th scope="col">Categoria</th>
+          <th scope="col" class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (category of categories(); track category.id) {
+          <tr>
+            <td>
+              <strong>{{ category.name }}</strong>
+              @if (category.description) {
+                <div class="text-secondary small">{{ category.description }}</div>
+              }
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="startEdit(category)">
+                  <i class="bi bi-pencil"></i>
+                  <span class="visually-hidden">Editar {{ category.name }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  [disabled]="deletingId() === category.id"
+                  (click)="remove(category)"
+                >
+                  <i class="bi bi-trash"></i>
+                  <span class="visually-hidden">Excluir {{ category.name }}</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="2" class="text-center text-secondary py-4 empty">
+              <i class="bi bi-inbox fs-3 d-block mb-1"></i>
+              Nenhuma categoria cadastrada.
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 </section>
