@@ -219,7 +219,7 @@ describe('DashboardPage', () => {
     await fixture.componentInstance.init();
     fixture.detectChanges();
 
-    const card = fixture.nativeElement.querySelector('.card') as HTMLElement;
+    const card = fixture.nativeElement.querySelector('aside .card') as HTMLElement;
     expect(card.textContent).toContain('Suco de laranja');
     expect(card.textContent).toContain('Bebidas');
     expect(card.querySelector('.quantity')?.textContent).toContain('1');
@@ -230,7 +230,7 @@ describe('DashboardPage', () => {
     await fixture.componentInstance.init();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.querySelector('.card .empty')?.textContent).toContain(
+    expect(fixture.nativeElement.querySelector('aside .card .empty')?.textContent).toContain(
       'Nenhuma movimentação recente.',
     );
   });

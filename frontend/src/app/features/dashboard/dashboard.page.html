@@ -1,100 +1,123 @@
-<section class="page">
-  <header class="page-header">
-    <h2>Dashboard</h2>
-    <span class="total" data-testid="total">Total: {{ total() }}</span>
-  </header>
+<section class="dashboard">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="h4 mb-0">Dashboard</h2>
+    <span class="text-secondary" data-testid="total">Total: {{ total() }}</span>
+  </div>
 
-  <div class="layout">
-    <div class="content">
-      <div class="filters">
-        <div class="filter">
-          <label for="dashboard-category">Categoria</label>
-          <select
-            id="dashboard-category"
-            [value]="categoryId()"
-            (change)="applyCategory($any($event.target).value)"
-          >
-            <option value="">Todas</option>
-            @for (category of categories(); track category.id) {
-              <option [value]="category.id">{{ category.name }}</option>
-            }
-          </select>
-        </div>
+  <div class="row g-4 justify-content-center">
+    <div class="col-12 col-xl-8">
+      <div class="filter-card card mb-3">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="dashboard-category">Categoria</label>
+              <select
+                id="dashboard-category"
+                class="form-select"
+                [value]="categoryId()"
+                (change)="applyCategory($any($event.target).value)"
+              >
+                <option value="">Todas</option>
+                @for (category of categories(); track category.id) {
+                  <option [value]="category.id">{{ category.name }}</option>
+                }
+              </select>
+            </div>
 
-        <div class="filter">
-          <label for="dashboard-name">Nome</label>
-          <input
-            id="dashboard-name"
-            type="search"
-            [value]="name()"
-            (input)="applyName($any($event.target).value)"
-          />
-        </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="dashboard-name">Nome</label>
+              <input
+                id="dashboard-name"
+                class="form-control"
+                type="search"
+                [value]="name()"
+                (input)="applyName($any($event.target).value)"
+              />
+            </div>
 
-        <div class="filter">
-          <label for="dashboard-sort">Ordenar por</label>
-          <select id="dashboard-sort" [value]="sort()" (change)="changeSort($any($event.target).value)">
-            <option value="name">Nome</option>
-            <option value="category">Categoria</option>
-            <option value="quantity">Quantidade</option>
-          </select>
+            <div class="col-12 col-md-4">
+              <label class="form-label" for="dashboard-sort">Ordenar por</label>
+              <select
+                id="dashboard-sort"
+                class="form-select"
+                [value]="sort()"
+                (change)="changeSort($any($event.target).value)"
+              >
+                <option value="name">Nome</option>
+                <option value="category">Categoria</option>
+                <option value="quantity">Quantidade</option>
+              </select>
+            </div>
+          </div>
         </div>
       </div>
 
       @if (error()) {
-        <p class="error" role="alert">{{ error() }}</p>
+        <div class="alert alert-danger py-2" role="alert">{{ error() }}</div>
       }
 
       @if (loading()) {
-        <p>Carregando produtos...</p>
+        <p class="text-secondary">
+          <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+          Carregando produtos...
+        </p>
       }
 
-      <ul class="list">
+      <ul class="list list-unstyled mb-0">
         @for (product of items(); track product.id) {
-          <li>
+          <li class="list-row">
             <div class="row-main">
               <div class="info">
                 <strong>{{ product.name }}</strong>
-                <span>{{ product.category_name }}</span>
+                <span class="text-secondary small">{{ product.category_name }}</span>
               </div>
-              <span class="quantity">{{ product.quantity_total }}</span>
+              <span class="badge text-bg-primary quantity">{{ product.quantity_total }}</span>
               <div class="row-actions">
                 <button
                   type="button"
-                  class="quick"
+                  class="btn btn-sm btn-outline-primary quick"
                   [attr.aria-label]="'Aumentar estoque de ' + product.name"
                   [disabled]="isBusy(product.id)"
                   (click)="quickIncrease(product)"
                 >
-                  ↑
+                  <i class="bi bi-chevron-up"></i>
                 </button>
                 <button
                   type="button"
-                  class="quick"
+                  class="btn btn-sm btn-outline-primary quick"
                   [attr.aria-label]="'Diminuir estoque de ' + product.name"
                   [disabled]="isBusy(product.id)"
                   (click)="quickDecrease(product)"
                 >
-                  ↓
+                  <i class="bi bi-chevron-down"></i>
                 </button>
               </div>
             </div>
             @if (itemError(product.id); as message) {
-              <p class="error" role="alert">{{ message }}</p>
+              <p class="text-danger small mb-0 mt-2" role="alert">{{ message }}</p>
             }
           </li>
         } @empty {
-          <li class="empty">Nenhum produto encontrado.</li>
+          <li class="empty text-center text-secondary py-4">
+            <i class="bi bi-inbox fs-3 d-block mb-1"></i>
+            Nenhum produto encontrado.
+          </li>
         }
       </ul>
 
-      <div class="pagination">
-        <button type="button" [disabled]="loading() || page() <= 1" (click)="goToPage(page() - 1)">
-          Anterior
-        </button>
-        <span>Página {{ page() }} de {{ totalPages() }}</span>
+      <div class="pagination d-flex flex-wrap align-items-center justify-content-center gap-3 mt-3">
         <button
           type="button"
+          class="btn btn-outline-secondary"
+          [disabled]="loading() || page() <= 1"
+          (click)="goToPage(page() - 1)"
+        >
+          Anterior
+        </button>
+        <span class="text-secondary">Página {{ page() }} de {{ totalPages() }}</span>
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
           [disabled]="loading() || page() >= totalPages()"
           (click)="goToPage(page() + 1)"
         >
@@ -103,30 +126,43 @@
       </div>
     </div>
 
-    <aside class="card">
-      <h3>Estoque baixo</h3>
+    <aside class="col-12 col-xl-4">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="h6 text-uppercase text-secondary mb-3">
+            <i class="bi bi-exclamation-triangle me-1"></i>
+            Estoque baixo
+          </h3>
 
-      @if (lowStockLoading()) {
-        <p>Carregando movimentações...</p>
-      }
+          @if (lowStockLoading()) {
+            <p class="text-secondary">
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+              Carregando movimentações...
+            </p>
+          }
 
-      @if (lowStockError()) {
-        <p class="error" role="alert">{{ lowStockError() }}</p>
-      }
+          @if (lowStockError()) {
+            <p class="text-danger small" role="alert">{{ lowStockError() }}</p>
+          }
 
-      <ul class="card-list">
-        @for (product of lowStock(); track product.id) {
-          <li>
-            <div class="info">
-              <strong>{{ product.name }}</strong>
-              <span>{{ product.category_name }}</span>
-            </div>
-            <span class="quantity">{{ product.quantity_total }}</span>
-          </li>
-        } @empty {
-          <li class="empty">Nenhuma movimentação recente.</li>
-        }
-      </ul>
+          <ul class="card-list list-unstyled mb-0">
+            @for (product of lowStock(); track product.id) {
+              <li class="d-flex align-items-center justify-content-between gap-2 py-2 border-bottom">
+                <div class="info">
+                  <strong>{{ product.name }}</strong>
+                  <span class="text-secondary small d-block">{{ product.category_name }}</span>
+                </div>
+                <span class="badge text-bg-warning quantity">{{ product.quantity_total }}</span>
+              </li>
+            } @empty {
+              <li class="empty text-center text-secondary py-3">
+                <i class="bi bi-check2-circle fs-4 d-block mb-1"></i>
+                Nenhuma movimentação recente.
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
     </aside>
   </div>
 </section>
