@@ -14,7 +14,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ## Progress
 
 - [x] T1 — migration view de estoque baixo
-- [ ] T2 — modelos de consulta
+- [x] T2 — modelos de consulta
 - [ ] T3 — busca paginada de produtos
 - [ ] T4 — serviço de estoque baixo
 - [ ] T5 — página do dashboard
@@ -135,6 +135,8 @@ Execution is strictly sequential - there is no intra-phase parallelism. A single
 **Gate**: build
 
 **Commit**: `feat(domain): add dashboard query models`
+
+**Status**: ✅ Complete
 
 ---
 

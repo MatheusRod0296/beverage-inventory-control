@@ -23,6 +23,30 @@ export interface ProductStock extends Product {
   quantity_total: number;
 }
 
+export type ProductSort = 'category' | 'name' | 'quantity';
+
+export interface ProductQuery {
+  page: number;
+  pageSize?: number;
+  categoryId?: string | null;
+  name?: string | null;
+  sort?: ProductSort;
+}
+
+export interface ProductPage {
+  items: ProductStock[];
+  total: number;
+}
+
+export interface LowStockProduct {
+  id: string;
+  name: string;
+  category_id: string;
+  category_name: string;
+  quantity_total: number;
+  last_exit_date: string;
+}
+
 export interface InventoryItem {
   id: string;
   product_id: string;
