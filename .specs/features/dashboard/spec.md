@@ -148,7 +148,7 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| DASH-01 | P1: Acesso e lista paginada | Design | In Tasks |
+| DASH-01 | P1: Acesso e lista paginada | Design | Implementing |
 | DASH-02 | P1: Acesso e lista paginada | Design | Implementing |
 | DASH-03 | P1: Acesso e lista paginada | Design | Implementing |
 | DASH-04 | P1: Acesso e lista paginada | Design | Implementing |

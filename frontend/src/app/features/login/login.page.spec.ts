@@ -29,7 +29,7 @@ beforeEach(() => {
 });
 
 describe('LoginPage', () => {
-  it('autentica com e-mail e senha e navega para a home', async () => {
+  it('autentica com e-mail e senha e navega para o dashboard', async () => {
     const fixture = createPage();
     const component = fixture.componentInstance;
 
@@ -37,7 +37,7 @@ describe('LoginPage', () => {
     await component.submit();
 
     expect(signIn).toHaveBeenCalledWith('a@b.com', 'segredo');
-    expect(navigateByUrl).toHaveBeenCalledWith('/');
+    expect(navigateByUrl).toHaveBeenCalledWith('/dashboard');
   });
 
   it('mostra erro de credenciais e não navega', async () => {

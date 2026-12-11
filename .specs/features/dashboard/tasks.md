@@ -19,7 +19,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T4 — serviço de estoque baixo
 - [x] T5 — página do dashboard
 - [x] T6 — rota /dashboard
-- [ ] T7 — redirecionamento pós-login
+- [x] T7 — redirecionamento pós-login
 - [ ] T8 — navegação do shell
 
 ---
@@ -284,6 +284,8 @@ Execution is strictly sequential - there is no intra-phase parallelism. A single
 **Gate**: quick
 
 **Commit**: `fix(auth): redirect to dashboard after login`
+
+**Status**: ✅ Complete
 
 ---
 

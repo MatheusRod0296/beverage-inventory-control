@@ -38,7 +38,7 @@ export class LoginPage {
 
     try {
       await this.auth.signIn(this.form.controls.email.value, this.form.controls.password.value);
-      await this.router.navigateByUrl('/');
+      await this.router.navigateByUrl('/dashboard');
     } catch (error) {
       this.error.set(describeError(error, 'Não foi possível entrar.'));
     } finally {
