@@ -22,7 +22,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T7 — mapeamento de erros
 - [x] T8 — provider Supabase
 - [x] T9 — AuthService
-- [ ] T10 — guards
+- [x] T10 — guards
 - [ ] T11 — CategoriesService
 - [ ] T12 — ProductsService
 - [ ] T13 — InventoryService
@@ -376,6 +376,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(auth): add auth and guest route guards`
+
+**Status**: ✅ Complete
 
 ---
 
