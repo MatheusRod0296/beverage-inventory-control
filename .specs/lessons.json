@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 2,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "spec_precision_gap::mark runtime only acceptance criteria offline pwa behavior as manually verified so automated coverage is not assumed",
+      "text": "Mark runtime-only acceptance criteria (offline/PWA behavior) as manually verified so automated coverage is not assumed.",
+      "signal": "spec_precision_gap",
+      "scope": "pwa",
+      "status": "candidate",
+      "features": [
+        "inventory-control"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "PWA-03 (validation.md) (pwa)"
+      ],
+      "created": "2026-12-11T19:10:38Z",
+      "last_seen": "2026-12-11T19:10:38Z"
+    }
+  ]
+}
