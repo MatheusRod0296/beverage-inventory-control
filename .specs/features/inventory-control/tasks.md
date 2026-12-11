@@ -31,7 +31,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T16 — página de categorias
 - [x] T17 — página de produtos
 - [x] T18 — página de inventário
-- [ ] T19 — rotas e shell raiz
+- [x] T19 — rotas e shell raiz
 - [ ] T20 — providers da aplicação
 - [ ] T21 — assets PWA
 
@@ -624,6 +624,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(app): wire guarded routes and root shell`
+
+**Status**: ✅ Complete
 
 ---
 
