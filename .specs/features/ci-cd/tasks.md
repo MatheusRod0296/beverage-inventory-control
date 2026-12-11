@@ -11,7 +11,7 @@ Implement with the `tlc-spec-driven` skill.
 
 - [ ] T1 — workflow de CI
 - [x] T2 — build de produção
-- [ ] T3 — config Vercel
+- [x] T3 — config Vercel
 - [ ] T4 — scripts e documentação
 
 ---
@@ -112,6 +112,8 @@ T1 → T2 → T3 → T4
 **Gate**: build
 
 **Commit**: `build(app): add vercel deploy config`
+
+**Status**: ✅ Complete
 
 ---
 

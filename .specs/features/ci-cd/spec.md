@@ -107,9 +107,9 @@ O projeto não tem automação: build, testes e publicação são manuais, e o a
 | CICD-04 | P1: Build de produção configurado | In Design | Implementing |
 | CICD-05 | P1: Build de produção configurado | In Design | Implementing |
 | CICD-06 | P1: Build de produção configurado | In Design | Implementing |
-| CICD-07 | P1: Publicação na Vercel | In Design | Pending |
-| CICD-08 | P1: Publicação na Vercel | In Design | Pending |
-| CICD-09 | P1: Publicação na Vercel | In Design | Pending |
+| CICD-07 | P1: Publicação na Vercel | In Design | Implementing |
+| CICD-08 | P1: Publicação na Vercel | In Design | Implementing |
+| CICD-09 | P1: Publicação na Vercel | In Design | Implementing |
 | CICD-10 | P1: Deploy do banco | In Design | Pending |
 | CICD-11 | P1: Deploy do banco | In Design | Pending |
 | CICD-12 | P1: Deploy do banco | In Design | Pending |
