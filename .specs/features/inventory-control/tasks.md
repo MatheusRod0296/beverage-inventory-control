@@ -15,7 +15,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 
 - [x] T1 — harness de integração e scripts
 - [x] T2 — schema base e view de estoque
-- [ ] T3 — RLS e grants
+- [x] T3 — RLS e grants
 - [ ] T4 — triggers de guarda
 - [ ] T5 — RPCs de estoque
 - [ ] T6 — modelos e validadores
@@ -183,6 +183,8 @@ T19 → T20 → T21
 **Gate**: Full
 
 **Commit**: `feat(db): enable rls and least-privilege grants`
+
+**Status**: ✅ Complete
 
 ---
 
