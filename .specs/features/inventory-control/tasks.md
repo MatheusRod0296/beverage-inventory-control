@@ -25,7 +25,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T10 — guards
 - [x] T11 — CategoriesService
 - [x] T12 — ProductsService
-- [ ] T13 — InventoryService
+- [x] T13 — InventoryService
 - [ ] T14 — página de login
 - [ ] T15 — shell
 - [ ] T16 — página de categorias
@@ -458,6 +458,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(data): add inventory rpc service`
+
+**Status**: ✅ Complete
 
 ---
 
