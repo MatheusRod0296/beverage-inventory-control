@@ -7,6 +7,8 @@ import {
   normalizeName,
   type Product,
   type ProductInput,
+  type ProductPage,
+  type ProductQuery,
   type ProductStock,
 } from '../domain/models';
 
@@ -25,6 +27,41 @@ export class ProductsService {
     }
 
     return (data ?? []) as ProductStock[];
+  }
+
+  async search(query: ProductQuery): Promise<ProductPage> {
+    const pageSize = query.pageSize ?? 20;
+    const page = Math.max(1, query.page);
+    const from = (page - 1) * pageSize;
+    const to = from + pageSize - 1;
+
+    let builder = this.client.from('product_stock').select('*', { count: 'exact' });
+
+    if (query.categoryId) {
+      builder = builder.eq('category_id', query.categoryId);
+    }
+
+    const name = query.name?.trim();
+    if (name) {
+      builder = builder.ilike('name', `%${name}%`);
+    }
+
+    const sort = query.sort ?? 'name';
+    if (sort === 'category') {
+      builder = builder.order('category_name', { ascending: true }).order('name', { ascending: true });
+    } else if (sort === 'quantity') {
+      builder = builder.order('quantity_total', { ascending: true }).order('name', { ascending: true });
+    } else {
+      builder = builder.order('name', { ascending: true });
+    }
+
+    const { data, count, error } = await builder.range(from, to);
+
+    if (error) {
+      throw new Error(describeError(error, 'Não foi possível carregar os produtos.'));
+    }
+
+    return { items: (data ?? []) as ProductStock[], total: count ?? 0 };
   }
 
   async create(input: ProductInput): Promise<Product> {

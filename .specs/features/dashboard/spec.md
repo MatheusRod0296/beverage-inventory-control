@@ -153,7 +153,7 @@ Each requirement gets a unique ID for tracking across design, tasks, and validat
 | DASH-03 | P1: Acesso e lista paginada | Design | Implementing |
 | DASH-04 | P1: Acesso e lista paginada | Design | Implementing |
 | DASH-05 | P1: Acesso e lista paginada | Design | Implementing |
-| DASH-06 | P1: Acesso e lista paginada | Design | In Tasks |
+| DASH-06 | P1: Acesso e lista paginada | Design | Implementing |
 | DASH-07 | P1: Acesso e lista paginada | Design | In Tasks |
 | DASH-08 | P1: Acesso e lista paginada | Design | In Tasks |
 | DASH-09 | P1: Filtros e ordenação | Design | Implementing |

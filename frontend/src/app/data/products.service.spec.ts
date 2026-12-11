@@ -7,14 +7,16 @@ import { ProductsService } from './products.service';
 let builder: any;
 let from: ReturnType<typeof vi.fn>;
 
-function makeBuilder(result: { data?: unknown; error?: unknown }): any {
+function makeBuilder(result: { data?: unknown; error?: unknown; count?: number | null }): any {
   const b: any = {};
   const chain = () => b;
   b.select = vi.fn(chain);
   b.insert = vi.fn(chain);
   b.update = vi.fn(chain);
   b.eq = vi.fn(chain);
+  b.ilike = vi.fn(chain);
   b.order = vi.fn(chain);
+  b.range = vi.fn(chain);
   b.single = vi.fn(async () => result);
   b.then = (onFulfilled: (value: unknown) => unknown, onRejected: (reason: unknown) => unknown) =>
     Promise.resolve(result).then(onFulfilled, onRejected);
@@ -22,7 +24,9 @@ function makeBuilder(result: { data?: unknown; error?: unknown }): any {
   return b;
 }
 
-function createService(result: { data?: unknown; error?: unknown } = { data: [], error: null }): ProductsService {
+function createService(
+  result: { data?: unknown; error?: unknown; count?: number | null } = { data: [], error: null },
+): ProductsService {
   makeBuilder(result);
   from = vi.fn(() => builder);
 
@@ -138,5 +142,62 @@ describe('ProductsService.softDelete', () => {
       expect.objectContaining({ deleted_at: expect.any(String) }),
     );
     expect(builder.eq).toHaveBeenCalledWith('id', 'prod-1');
+  });
+});
+
+describe('ProductsService.search', () => {
+  it('usa count exato, ordenação padrão e range da primeira página', async () => {
+    const service = createService({ data: [productStock], count: 21, error: null });
+
+    await expect(service.search({ page: 1 })).resolves.toEqual({
+      items: [productStock],
+      total: 21,
+    });
+    expect(builder.select).toHaveBeenCalledWith('*', { count: 'exact' });
+    expect(builder.order).toHaveBeenCalledWith('name', { ascending: true });
+    expect(builder.range).toHaveBeenCalledWith(0, 19);
+  });
+
+  it('aplica filtro de categoria e desloca o range pela página', async () => {
+    const service = createService({ data: [], count: 45, error: null });
+
+    await service.search({ page: 3, categoryId: 'cat-1' });
+
+    expect(builder.eq).toHaveBeenCalledWith('category_id', 'cat-1');
+    expect(builder.range).toHaveBeenCalledWith(40, 59);
+  });
+
+  it('aplica filtro de nome por substring com o texto normalizado', async () => {
+    const service = createService({ data: [], count: 0, error: null });
+
+    await service.search({ page: 1, name: '  água ' });
+
+    expect(builder.ilike).toHaveBeenCalledWith('name', '%água%');
+  });
+
+  it('ordena por categoria com desempate por nome', async () => {
+    const service = createService({ data: [], count: 0, error: null });
+
+    await service.search({ page: 1, sort: 'category' });
+
+    expect(builder.order).toHaveBeenNthCalledWith(1, 'category_name', { ascending: true });
+    expect(builder.order).toHaveBeenNthCalledWith(2, 'name', { ascending: true });
+  });
+
+  it('ordena por quantidade ascendente com desempate por nome', async () => {
+    const service = createService({ data: [], count: 0, error: null });
+
+    await service.search({ page: 1, sort: 'quantity' });
+
+    expect(builder.order).toHaveBeenNthCalledWith(1, 'quantity_total', { ascending: true });
+    expect(builder.order).toHaveBeenNthCalledWith(2, 'name', { ascending: true });
+  });
+
+  it('mapeia falha de consulta para o fallback', async () => {
+    const service = createService({ data: null, error: { code: 'XX000' } });
+
+    await expect(service.search({ page: 1 })).rejects.toThrow(
+      'Não foi possível carregar os produtos.',
+    );
   });
 });
