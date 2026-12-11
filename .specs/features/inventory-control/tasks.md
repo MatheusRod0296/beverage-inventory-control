@@ -23,7 +23,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T8 — provider Supabase
 - [x] T9 — AuthService
 - [x] T10 — guards
-- [ ] T11 — CategoriesService
+- [x] T11 — CategoriesService
 - [ ] T12 — ProductsService
 - [ ] T13 — InventoryService
 - [ ] T14 — página de login
@@ -403,6 +403,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(data): add categories service`
+
+**Status**: ✅ Complete
 
 ---
 
