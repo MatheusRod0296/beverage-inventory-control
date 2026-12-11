@@ -18,7 +18,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T3 — RLS e grants
 - [x] T4 — triggers de guarda
 - [x] T5 — RPCs de estoque
-- [ ] T6 — modelos e validadores
+- [x] T6 — modelos e validadores
 - [ ] T7 — mapeamento de erros
 - [ ] T8 — provider Supabase
 - [ ] T9 — AuthService
@@ -259,7 +259,7 @@ T19 → T20 → T21
 - Skill: NONE
 
 **Done when**:
-- [ ] `normalizeName` remove espaços nas pontas e rejeita vazio/limite excedido
+- [ ] `normalizeName` remove espaços nas pontas e colapsa espaços internos; `isNameValid` rejeita vazio/limite excedido
 - [ ] `isPositiveInteger` aceita `1`/`5` e rejeita `0`, negativo, decimal, `NaN` e texto
 - [ ] Gate check passes: `npm test`
 
@@ -267,6 +267,8 @@ T19 → T20 → T21
 **Gate**: Quick
 
 **Commit**: `feat(domain): add models and input validators`
+
+**Status**: ✅ Complete
 
 ---
 

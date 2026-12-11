@@ -203,7 +203,7 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 | AUTH-10 | P1: Autenticação | Design | Pending |
 | CAT-01 | P1: Categorias | Design | Pending |
 | CAT-02 | P1: Categorias | Design | Pending |
-| CAT-03 | P1: Categorias | Design | Pending |
+| CAT-03 | P1: Categorias | Design | Implementing |
 | CAT-04 | P1: Categorias | Design | Implementing |
 | CAT-05 | P1: Categorias | Design | Pending |
 | CAT-06 | P1: Categorias | Design | Implementing |
