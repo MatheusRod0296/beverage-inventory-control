@@ -87,6 +87,25 @@ describe('schema base', () => {
     expect(duplicate.error?.code).toBe('23505');
   });
 
+  it('rejeita nome de produto duplicado na mesma categoria com 23505', async () => {
+    const original = await admin
+      .from('products')
+      .select('name')
+      .eq('id', productId)
+      .single();
+
+    const duplicate = await admin
+      .from('products')
+      .insert({
+        category_id: categoryId,
+        name: `  ${original.data!.name.toUpperCase()}  `,
+      })
+      .select('id')
+      .single();
+
+    expect(duplicate.error?.code).toBe('23505');
+  });
+
   it('permite reutilizar o nome depois da exclusão lógica', async () => {
     const freeCategory = await admin
       .from('categories')
