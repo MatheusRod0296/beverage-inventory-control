@@ -60,5 +60,9 @@ export function describeError(error: unknown, fallback = DEFAULT_FALLBACK): stri
     return 'Falha de conexão. Tente novamente.';
   }
 
+  if (error instanceof Error && error.message.trim()) {
+    return error.message;
+  }
+
   return fallback;
 }

@@ -1,0 +1,64 @@
+<section class="page">
+  <header class="page-header">
+    <h2>Categorias</h2>
+    <button type="button" (click)="startCreate()">Nova categoria</button>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <label for="category-name">Nome</label>
+    <input id="category-name" type="text" formControlName="name" maxlength="120" />
+    @if (form.controls.name.touched && form.controls.name.invalid) {
+      <p class="field-error">Informe o nome da categoria.</p>
+    }
+
+    <label for="category-description">Descrição</label>
+    <textarea id="category-description" formControlName="description" rows="3" maxlength="500"></textarea>
+
+    @if (formError()) {
+      <p class="error" role="alert">{{ formError() }}</p>
+    }
+
+    <div class="actions">
+      <button type="submit" [disabled]="saving()">
+        {{ editingId() ? 'Salvar alterações' : 'Adicionar categoria' }}
+      </button>
+      @if (editingId()) {
+        <button type="button" class="secondary" (click)="cancelEdit()">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  @if (loading()) {
+    <p>Carregando categorias...</p>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <ul class="list">
+    @for (category of categories(); track category.id) {
+      <li>
+        <div class="info">
+          <strong>{{ category.name }}</strong>
+          @if (category.description) {
+            <span>{{ category.description }}</span>
+          }
+        </div>
+        <div class="row-actions">
+          <button type="button" class="secondary" (click)="startEdit(category)">Editar</button>
+          <button
+            type="button"
+            class="danger"
+            [disabled]="deletingId() === category.id"
+            (click)="remove(category)"
+          >
+            Excluir
+          </button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty">Nenhuma categoria cadastrada.</li>
+    }
+  </ul>
+</section>

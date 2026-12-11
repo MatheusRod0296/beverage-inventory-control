@@ -43,6 +43,12 @@ describe('describeError', () => {
     expect(describeError(null, 'Erro personalizado.')).toBe('Erro personalizado.');
   });
 
+  it('preserva a mensagem de erros já traduzidos', () => {
+    expect(describeError(new Error('Já existe um registro com esse nome.'), 'fallback')).toBe(
+      'Já existe um registro com esse nome.',
+    );
+  });
+
   it('usa fallback padrão quando nenhum é informado', () => {
     expect(describeError({ code: 'XX999' })).toBe('Não foi possível concluir a operação.');
   });
