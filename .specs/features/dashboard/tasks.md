@@ -18,7 +18,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T3 — busca paginada de produtos
 - [x] T4 — serviço de estoque baixo
 - [x] T5 — página do dashboard
-- [ ] T6 — rota /dashboard
+- [x] T6 — rota /dashboard
 - [ ] T7 — redirecionamento pós-login
 - [ ] T8 — navegação do shell
 
@@ -256,6 +256,8 @@ Execution is strictly sequential - there is no intra-phase parallelism. A single
 **Gate**: quick
 
 **Commit**: `feat(app): add dashboard route`
+
+**Status**: ✅ Complete
 
 ---
 

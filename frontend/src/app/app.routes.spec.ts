@@ -16,10 +16,11 @@ describe('app routes', () => {
     const children = shell?.children ?? [];
     const paths = children.map((child) => child.path);
 
+    expect(paths).toContain('dashboard');
     expect(paths).toContain('products');
     expect(paths).toContain('categories');
     expect(paths).toContain('inventory');
-    expect(children.find((child) => child.path === '')?.redirectTo).toBe('products');
+    expect(children.find((child) => child.path === '')?.redirectTo).toBe('dashboard');
   });
 
   it('redireciona rotas desconhecidas para a raiz', () => {
