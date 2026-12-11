@@ -17,7 +17,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T2 — schema base e view de estoque
 - [x] T3 — RLS e grants
 - [x] T4 — triggers de guarda
-- [ ] T5 — RPCs de estoque
+- [x] T5 — RPCs de estoque
 - [ ] T6 — modelos e validadores
 - [ ] T7 — mapeamento de erros
 - [ ] T8 — provider Supabase
@@ -239,6 +239,8 @@ T19 → T20 → T21
 **Gate**: Full
 
 **Commit**: `feat(db): add atomic increase and decrease stock rpcs`
+
+**Status**: ✅ Complete
 
 ---
 

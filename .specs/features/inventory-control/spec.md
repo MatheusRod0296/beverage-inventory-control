@@ -204,41 +204,41 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 | CAT-01 | P1: Categorias | Design | Pending |
 | CAT-02 | P1: Categorias | Design | Pending |
 | CAT-03 | P1: Categorias | Design | Pending |
-| CAT-04 | P1: Categorias | Design | Pending |
+| CAT-04 | P1: Categorias | Design | Implementing |
 | CAT-05 | P1: Categorias | Design | Pending |
-| CAT-06 | P1: Categorias | Design | Pending |
-| CAT-07 | P1: Categorias | Design | Pending |
+| CAT-06 | P1: Categorias | Design | Implementing |
+| CAT-07 | P1: Categorias | Design | Implementing |
 | CAT-08 | P1: Categorias | Design | Pending |
-| CAT-09 | P1: Categorias | Design | Pending |
-| PROD-01 | P1: Produtos | Design | Pending |
-| PROD-02 | P1: Produtos | Design | Pending |
+| CAT-09 | P1: Categorias | Design | Implementing |
+| PROD-01 | P1: Produtos | Design | Implementing |
+| PROD-02 | P1: Produtos | Design | Implementing |
 | PROD-03 | P1: Produtos | Design | Pending |
-| PROD-04 | P1: Produtos | Design | Pending |
+| PROD-04 | P1: Produtos | Design | Implementing |
 | PROD-05 | P1: Produtos | Design | Pending |
-| PROD-06 | P1: Produtos | Design | Pending |
-| PROD-07 | P1: Produtos | Design | Pending |
+| PROD-06 | P1: Produtos | Design | Implementing |
+| PROD-07 | P1: Produtos | Design | Implementing |
 | PROD-08 | P1: Produtos | Design | Pending |
-| INV-01 | P1: Inventário | Design | Pending |
-| INV-02 | P1: Inventário | Design | Pending |
-| INV-03 | P1: Inventário | Design | Pending |
-| INV-04 | P1: Inventário | Design | Pending |
-| INV-05 | P1: Inventário | Design | Pending |
-| INV-06 | P1: Inventário | Design | Pending |
-| INV-07 | P1: Inventário | Design | Pending |
+| INV-01 | P1: Inventário | Design | Implementing |
+| INV-02 | P1: Inventário | Design | Implementing |
+| INV-03 | P1: Inventário | Design | Implementing |
+| INV-04 | P1: Inventário | Design | Implementing |
+| INV-05 | P1: Inventário | Design | Implementing |
+| INV-06 | P1: Inventário | Design | Implementing |
+| INV-07 | P1: Inventário | Design | Implementing |
 | INV-08 | P1: Inventário | Design | Pending |
 | INV-09 | P1: Inventário | Design | Pending |
-| INV-10 | P1: Inventário | Design | Pending |
+| INV-10 | P1: Inventário | Design | Implementing |
 | PWA-01 | P2: PWA | Design | Pending |
 | PWA-02 | P2: PWA | Design | Pending |
 | PWA-03 | P2: PWA | Design | Pending |
-| NFR-01 | P1: Segurança | Design | Pending |
-| NFR-02 | P1: Segurança | Design | Pending |
-| NFR-03 | P1: Segurança | Design | Pending |
-| NFR-04 | P1: Segurança | Design | Pending |
+| NFR-01 | P1: Segurança | Design | Implementing |
+| NFR-02 | P1: Segurança | Design | Implementing |
+| NFR-03 | P1: Segurança | Design | Implementing |
+| NFR-04 | P1: Segurança | Design | Implementing |
 | NFR-05 | P1: Segurança | Design | Pending |
 | NFR-06 | P1: Segurança | Design | Implementing |
 
-**Coverage:** 46 total, 0 mapped to tasks (tasks ainda não criadas), 46 pendentes.
+**Coverage:** 46 total, 46 mapped to tasks, 46 pendentes de verificação.
 
 ---
 
