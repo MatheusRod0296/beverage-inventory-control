@@ -50,6 +50,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: products.page.html:100 categories.page.html:81 (UI-22) (a11y)
 - last seen: 2026-12-11T20:34:43Z
 
+### L-007 - Infra config values (Vercel outputDirectory, workflow trigger branches, deploy if-guard) have no automated check; verify them by static review or add a lightweight config-assertion test.
+- signal: `surviving_mutant` · recurrence: 1 feature(s) · scope: `ci-cd/config` · harmful: 0
+- features: ci-cd
+- evidence: M2 frontend/vercel.json:6 (ci-cd/config)
+- last seen: 2026-12-11T22:16:52Z
+
+### L-008 - A spec outcome that lives in an external dashboard setting (e.g. Vercel Root Directory) cannot be enforced by repo files; document it and mark it a verifiability gap, not a code gap.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `ci-cd/spec` · harmful: 0
+- features: ci-cd
+- evidence: CICD-08 spec.md:79 (ci-cd/spec)
+- last seen: 2026-12-11T22:16:52Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

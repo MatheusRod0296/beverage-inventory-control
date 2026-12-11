@@ -5,7 +5,7 @@
 Implement with the `tlc-spec-driven` skill.
 
 **Design**: inline (decisões em `context.md`)
-**Status**: In Progress
+**Status**: Complete
 
 ## Progress
 

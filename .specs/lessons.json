@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 7,
+  "next_id": 9,
   "lessons": [
     {
       "id": "L-001",
@@ -112,6 +112,42 @@
       ],
       "created": "2026-12-11T20:34:43Z",
       "last_seen": "2026-12-11T20:34:43Z"
+    },
+    {
+      "id": "L-007",
+      "key": "surviving_mutant::infra config values vercel outputdirectory workflow trigger branches deploy if guard have no automated check verify them by static review or add a lightweight config assertion test",
+      "text": "Infra config values (Vercel outputDirectory, workflow trigger branches, deploy if-guard) have no automated check; verify them by static review or add a lightweight config-assertion test.",
+      "signal": "surviving_mutant",
+      "scope": "ci-cd/config",
+      "status": "candidate",
+      "features": [
+        "ci-cd"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "M2 frontend/vercel.json:6 (ci-cd/config)"
+      ],
+      "created": "2026-12-11T22:16:52Z",
+      "last_seen": "2026-12-11T22:16:52Z"
+    },
+    {
+      "id": "L-008",
+      "key": "spec_precision_gap::a spec outcome that lives in an external dashboard setting e g vercel root directory cannot be enforced by repo files document it and mark it a verifiability gap not a code gap",
+      "text": "A spec outcome that lives in an external dashboard setting (e.g. Vercel Root Directory) cannot be enforced by repo files; document it and mark it a verifiability gap, not a code gap.",
+      "signal": "spec_precision_gap",
+      "scope": "ci-cd/spec",
+      "status": "candidate",
+      "features": [
+        "ci-cd"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "CICD-08 spec.md:79 (ci-cd/spec)"
+      ],
+      "created": "2026-12-11T22:16:52Z",
+      "last_seen": "2026-12-11T22:16:52Z"
     }
   ]
 }

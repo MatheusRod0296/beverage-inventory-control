@@ -101,24 +101,24 @@ O projeto não tem automação: build, testes e publicação são manuais, e o a
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| CICD-01 | P1: Pipeline de validação | In Design | Implementing |
-| CICD-02 | P1: Pipeline de validação | In Design | Implementing |
-| CICD-03 | P1: Pipeline de validação | In Design | Implementing |
-| CICD-04 | P1: Build de produção configurado | In Design | Implementing |
-| CICD-05 | P1: Build de produção configurado | In Design | Implementing |
-| CICD-06 | P1: Build de produção configurado | In Design | Implementing |
-| CICD-07 | P1: Publicação na Vercel | In Design | Implementing |
-| CICD-08 | P1: Publicação na Vercel | In Design | Implementing |
-| CICD-09 | P1: Publicação na Vercel | In Design | Implementing |
-| CICD-10 | P1: Deploy do banco | In Design | Implementing |
-| CICD-11 | P1: Deploy do banco | In Design | Implementing |
-| CICD-12 | P1: Deploy do banco | In Design | Implementing |
+| CICD-01 | P1: Pipeline de validação | In Design | Verified |
+| CICD-02 | P1: Pipeline de validação | In Design | Verified |
+| CICD-03 | P1: Pipeline de validação | In Design | Verified |
+| CICD-04 | P1: Build de produção configurado | In Design | Verified |
+| CICD-05 | P1: Build de produção configurado | In Design | Verified |
+| CICD-06 | P1: Build de produção configurado | In Design | Verified |
+| CICD-07 | P1: Publicação na Vercel | In Design | Verified |
+| CICD-08 | P1: Publicação na Vercel | In Design | Verified |
+| CICD-09 | P1: Publicação na Vercel | In Design | Verified |
+| CICD-10 | P1: Deploy do banco | In Design | Verified |
+| CICD-11 | P1: Deploy do banco | In Design | Verified |
+| CICD-12 | P1: Deploy do banco | In Design | Verified |
 
 **ID format:** `[CATEGORY]-[NUMBER]`
 
 **Status values:** Pending → In Design → In Tasks → Implementing → Verified
 
-**Coverage:** 12 total, 0 mapped to tasks, 12 unmapped ⚠️
+**Coverage:** 12 total, 12 verificados
 
 ---
 
