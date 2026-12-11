@@ -96,6 +96,30 @@ describe('view low_stock_movements', () => {
     expect(ids).not.toContain(old.productId);
   });
 
+  it('inclui o limite inferior exato de 24 horas', async () => {
+    const reference = new Date('2026-06-01T12:00:00Z');
+    const boundary = new Date(reference.getTime() - 24 * 60 * 60 * 1000);
+
+    const included = await authenticated.rpc('exit_within_window', {
+      p_exit_date: boundary.toISOString(),
+      p_reference: reference.toISOString(),
+    });
+    expect(included.error).toBeNull();
+    expect(included.data).toBe(true);
+
+    const justInside = await authenticated.rpc('exit_within_window', {
+      p_exit_date: new Date(boundary.getTime() + 1000).toISOString(),
+      p_reference: reference.toISOString(),
+    });
+    expect(justInside.data).toBe(true);
+
+    const justOutside = await authenticated.rpc('exit_within_window', {
+      p_exit_date: new Date(boundary.getTime() - 1000).toISOString(),
+      p_reference: reference.toISOString(),
+    });
+    expect(justOutside.data).toBe(false);
+  });
+
   it('exclui produto logicamente excluído', async () => {
     const { productId } = await createProduct();
     await seedExit(productId, 1);

@@ -375,6 +375,14 @@ Execution is strictly sequential. This feature has 8 tasks and fits a single bat
 
 ---
 
+## Fix Tasks (verifier round 1)
+
+- [x] F1 (DASH-21) — predicado `exit_within_window` + teste do limite inferior exato. Commit: `fix(db): make low stock window boundary testable`
+- [x] F2 (DASH-11) — teste de filtros categoria + nome em conjunto. Commit: `test(dashboard): cover combined and cleared filters`
+- [x] F3 (DASH-12) — teste de limpeza do filtro de nome com reset de página. Commit: `test(dashboard): cover combined and cleared filters`
+
+---
+
 ## Tips
 
 - **Phases are ordered** - Each phase completes before the next; tasks run in order within a phase
