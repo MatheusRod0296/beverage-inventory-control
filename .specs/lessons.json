@@ -3,7 +3,7 @@
   "promote_threshold": 2,
   "window_days": 45,
   "quarantine_threshold": 2,
-  "next_id": 5,
+  "next_id": 7,
   "lessons": [
     {
       "id": "L-001",
@@ -76,6 +76,42 @@
       ],
       "created": "2026-12-11T19:49:18Z",
       "last_seen": "2026-12-11T19:49:18Z"
+    },
+    {
+      "id": "L-005",
+      "key": "spec_precision_gap::mark visual layout acceptance criteria with no automated assertion as spec precision gaps so coverage is not silently assumed",
+      "text": "Mark visual/layout acceptance criteria with no automated assertion as spec-precision gaps so coverage is not silently assumed.",
+      "signal": "spec_precision_gap",
+      "scope": "ui",
+      "status": "candidate",
+      "features": [
+        "ui-redesign"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md UI-08/UI-11/UI-14 + focus-visible (spec.md:119) (ui)"
+      ],
+      "created": "2026-12-11T20:34:43Z",
+      "last_seen": "2026-12-11T20:34:43Z"
+    },
+    {
+      "id": "L-006",
+      "key": "spec_precision_gap::for icon only controls assert the computed accessible name or standardize on aria label instead of treating a visually hidden text node as equivalent",
+      "text": "For icon-only controls, assert the computed accessible name or standardize on aria-label instead of treating a visually-hidden text node as equivalent.",
+      "signal": "spec_precision_gap",
+      "scope": "a11y",
+      "status": "candidate",
+      "features": [
+        "ui-redesign"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "products.page.html:100 categories.page.html:81 (UI-22) (a11y)"
+      ],
+      "created": "2026-12-11T20:34:43Z",
+      "last_seen": "2026-12-11T20:34:43Z"
     }
   ]
 }

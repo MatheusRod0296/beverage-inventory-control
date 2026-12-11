@@ -38,6 +38,18 @@ Seen once or not yet corroborated. Tracked, not trusted.
 - evidence: DASH-12 (dashboard)
 - last seen: 2026-12-11T19:49:18Z
 
+### L-005 - Mark visual/layout acceptance criteria with no automated assertion as spec-precision gaps so coverage is not silently assumed.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `ui` · harmful: 0
+- features: ui-redesign
+- evidence: validation.md UI-08/UI-11/UI-14 + focus-visible (spec.md:119) (ui)
+- last seen: 2026-12-11T20:34:43Z
+
+### L-006 - For icon-only controls, assert the computed accessible name or standardize on aria-label instead of treating a visually-hidden text node as equivalent.
+- signal: `spec_precision_gap` · recurrence: 1 feature(s) · scope: `a11y` · harmful: 0
+- features: ui-redesign
+- evidence: products.page.html:100 categories.page.html:81 (UI-22) (a11y)
+- last seen: 2026-12-11T20:34:43Z
+
 ## Quarantined (failed when applied - ignore)
 
 A confirmed lesson that recurred alongside failure. Kept for the maintainer to review.

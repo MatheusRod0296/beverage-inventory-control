@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: inline (redesign visual; decisões em `context.md`)
-**Status**: In Progress
+**Status**: Complete
 
 ## Progress
 

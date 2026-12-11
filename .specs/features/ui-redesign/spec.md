@@ -151,34 +151,35 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| UI-01 | P1: Fundação visual | In Design | Implementing |
-| UI-02 | P1: Fundação visual | In Design | Implementing |
-| UI-03 | P1: Fundação visual | In Design | Implementing |
-| UI-04 | P1: Fundação visual | In Design | Implementing |
-| UI-05 | P1: Shell e navegação responsiva | In Design | Implementing |
-| UI-06 | P1: Shell e navegação responsiva | In Design | Implementing |
-| UI-07 | P1: Shell e navegação responsiva | In Design | Implementing |
-| UI-08 | P1: Shell e navegação responsiva | In Design | Implementing |
-| UI-09 | P1: Shell e navegação responsiva | In Design | Implementing |
-| UI-10 | P1: Shell e navegação responsiva | In Design | Implementing |
-| UI-11 | P1: Login centralizado | In Design | Implementing |
-| UI-12 | P1: Login centralizado | In Design | Implementing |
-| UI-13 | P1: Login centralizado | In Design | Implementing |
-| UI-14 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
-| UI-15 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
-| UI-16 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
-| UI-17 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
-| UI-18 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
-| UI-19 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
-| UI-20 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
-| UI-21 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
-| UI-22 | P2: Dashboard, CRUDs e feedback | In Design | Implementing |
+| UI-01 | P1: Fundação visual | In Design | Verified |
+| UI-02 | P1: Fundação visual | In Design | Verified |
+| UI-03 | P1: Fundação visual | In Design | Verified |
+| UI-04 | P1: Fundação visual | In Design | Verified |
+| UI-05 | P1: Shell e navegação responsiva | In Design | Verified |
+| UI-06 | P1: Shell e navegação responsiva | In Design | Verified |
+| UI-07 | P1: Shell e navegação responsiva | In Design | Verified |
+| UI-08 | P1: Shell e navegação responsiva | In Design | Verified |
+| UI-09 | P1: Shell e navegação responsiva | In Design | Verified |
+| UI-10 | P1: Shell e navegação responsiva | In Design | Verified |
+| UI-11 | P1: Login centralizado | In Design | Verified |
+| UI-12 | P1: Login centralizado | In Design | Verified |
+| UI-13 | P1: Login centralizado | In Design | Verified |
+| UI-14 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
+| UI-15 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
+| UI-16 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
+| UI-17 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
+| UI-18 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
+| UI-19 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
+| UI-20 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
+| UI-21 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
+| UI-22 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
+| UI-23 | P2: Dashboard, CRUDs e feedback | In Design | Verified |
 
 **ID format:** `[CATEGORY]-[NUMBER]` (e.g., `AUTH-01`, `CART-03`, `NOTIF-02`)
 
 **Status values:** Pending → In Design → In Tasks → Implementing → Verified
 
-**Coverage:** 22 total, 0 mapped to tasks, 22 unmapped ⚠️
+**Coverage:** 23 total, 23 verificados
 
 ---
 
