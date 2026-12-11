@@ -37,7 +37,30 @@ describe('ShellPage', () => {
     );
     expect(links).toEqual(['/dashboard', '/products', '/categories', '/inventory']);
     expect(element.querySelector('router-outlet')).toBeTruthy();
-    expect(element.querySelector('button')?.textContent).toContain('Sair');
+    expect(element.querySelector('.app-sidebar button')?.textContent).toContain('Sair');
+    expect(element.querySelectorAll('nav a i.bi').length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('alterna o menu mobile e reflete o estado acessível', () => {
+    const fixture = createPage();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.app-mobile-nav')).toBeNull();
+
+    const toggle = element.querySelector('.app-topbar button') as HTMLButtonElement;
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+
+    toggle.click();
+    fixture.detectChanges();
+
+    expect(element.querySelector('.app-mobile-nav')).toBeTruthy();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+
+    toggle.click();
+    fixture.detectChanges();
+
+    expect(element.querySelector('.app-mobile-nav')).toBeNull();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('chama signOut e redireciona para o login', async () => {

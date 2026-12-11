@@ -1,18 +1,71 @@
-<div class="shell">
-  <header>
-    <strong class="brand">Controle de Estoque</strong>
+<div class="app-shell">
+  <aside class="app-sidebar d-none d-lg-flex flex-column">
+    <div class="app-brand">
+      <i class="bi bi-box-seam text-primary"></i>
+      <span>Controle de Estoque</span>
+    </div>
 
-    <nav>
-      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-      <a routerLink="/products" routerLinkActive="active">Produtos</a>
-      <a routerLink="/categories" routerLinkActive="active">Categorias</a>
-      <a routerLink="/inventory" routerLinkActive="active">Inventário</a>
+    <nav class="nav flex-column gap-1 mt-4">
+      @for (item of navItems; track item.path) {
+        <a
+          class="nav-link d-flex align-items-center gap-2"
+          [routerLink]="item.path"
+          routerLinkActive="active"
+        >
+          <i class="bi {{ item.icon }}"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      }
     </nav>
 
-    <button type="button" [disabled]="loading()" (click)="logout()">Sair</button>
+    <div class="mt-auto pt-3">
+      <button class="btn btn-outline-secondary w-100" [disabled]="loading()" (click)="logout()">
+        <i class="bi bi-box-arrow-right me-1"></i>
+        Sair
+      </button>
+    </div>
+  </aside>
+
+  <header class="app-topbar d-lg-none">
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="app-mobile-nav"
+      aria-label="Abrir menu de navegação"
+      (click)="toggleMenu()"
+    >
+      <i class="bi" [class.bi-x-lg]="menuOpen()" [class.bi-list]="!menuOpen()"></i>
+    </button>
+    <span class="app-brand">
+      <i class="bi bi-box-seam text-primary"></i>
+      <span>Controle de Estoque</span>
+    </span>
   </header>
 
-  <main>
-    <router-outlet />
+  @if (menuOpen()) {
+    <nav id="app-mobile-nav" class="app-mobile-nav d-lg-none">
+      @for (item of navItems; track item.path) {
+        <a
+          class="nav-link d-flex align-items-center gap-2"
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)"
+        >
+          <i class="bi {{ item.icon }}"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+      <button class="btn btn-outline-secondary mt-2" [disabled]="loading()" (click)="logout()">
+        <i class="bi bi-box-arrow-right me-1"></i>
+        Sair
+      </button>
+    </nav>
+  }
+
+  <main class="app-main">
+    <div class="app-container">
+      <router-outlet />
+    </div>
   </main>
 </div>

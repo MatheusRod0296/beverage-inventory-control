@@ -155,12 +155,12 @@ Every ambiguity is resolved or recorded here - nothing is left silently unclear.
 | UI-02 | P1: Fundação visual | In Design | Implementing |
 | UI-03 | P1: Fundação visual | In Design | Implementing |
 | UI-04 | P1: Fundação visual | In Design | Implementing |
-| UI-05 | P1: Shell e navegação responsiva | In Design | Pending |
-| UI-06 | P1: Shell e navegação responsiva | In Design | Pending |
-| UI-07 | P1: Shell e navegação responsiva | In Design | Pending |
-| UI-08 | P1: Shell e navegação responsiva | In Design | Pending |
-| UI-09 | P1: Shell e navegação responsiva | In Design | Pending |
-| UI-10 | P1: Shell e navegação responsiva | In Design | Pending |
+| UI-05 | P1: Shell e navegação responsiva | In Design | Implementing |
+| UI-06 | P1: Shell e navegação responsiva | In Design | Implementing |
+| UI-07 | P1: Shell e navegação responsiva | In Design | Implementing |
+| UI-08 | P1: Shell e navegação responsiva | In Design | Implementing |
+| UI-09 | P1: Shell e navegação responsiva | In Design | Implementing |
+| UI-10 | P1: Shell e navegação responsiva | In Design | Implementing |
 | UI-11 | P1: Login centralizado | In Design | Pending |
 | UI-12 | P1: Login centralizado | In Design | Pending |
 | UI-13 | P1: Login centralizado | In Design | Pending |
