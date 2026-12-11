@@ -16,7 +16,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 - [x] T1 — migration view de estoque baixo
 - [x] T2 — modelos de consulta
 - [x] T3 — busca paginada de produtos
-- [ ] T4 — serviço de estoque baixo
+- [x] T4 — serviço de estoque baixo
 - [ ] T5 — página do dashboard
 - [ ] T6 — rota /dashboard
 - [ ] T7 — redirecionamento pós-login
@@ -196,6 +196,8 @@ Execution is strictly sequential - there is no intra-phase parallelism. A single
 **Gate**: quick
 
 **Commit**: `feat(data): add low stock dashboard service`
+
+**Status**: ✅ Complete
 
 ---
 
