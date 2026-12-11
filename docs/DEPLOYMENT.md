@@ -23,6 +23,8 @@ Configure em **GitHub → Settings → Secrets and variables → Actions**:
 | `VERCEL_ORG_ID` | `orgId` de `frontend/.vercel/project.json` após `vercel link` |
 | `VERCEL_PROJECT_ID` | `projectId` de `frontend/.vercel/project.json` após `vercel link` |
 
+Depois de configurar os secrets, crie a **variable** `DEPLOY_ENABLED=true` (Settings → Secrets and variables → Actions → Variables) para habilitar o job de deploy. Sem ela, o CI roda build/integração e ignora o deploy (mantém o pipeline verde).
+
 ## Vercel
 
 1. `npm i -g vercel` e `cd frontend && vercel link` (escolha/crie o projeto).
