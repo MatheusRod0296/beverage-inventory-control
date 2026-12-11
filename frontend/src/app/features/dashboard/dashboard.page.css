@@ -1,0 +1,155 @@
+.page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+h2,
+h3 {
+  margin: 0;
+}
+
+.total {
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #d8dee9;
+  border-radius: 0.6rem;
+  background: #ffffff;
+}
+
+.filter {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.filters label {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.filters select,
+.filters input {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.4rem;
+  font: inherit;
+  background: #ffffff;
+}
+
+.list,
+.card-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list {
+  margin-top: 1rem;
+}
+
+.list li,
+.card-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
+
+.info {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.info span {
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.quantity {
+  min-width: 2.5rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #e8f0fe;
+  color: #1f6feb;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+button {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.4rem;
+  background: #ffffff;
+  color: #1f2937;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #d8dee9;
+  border-radius: 0.6rem;
+  background: #f8fafc;
+  position: sticky;
+  top: 1rem;
+}
+
+.empty {
+  justify-content: center;
+  color: #4a5568;
+}
+
+.error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.85rem;
+}
