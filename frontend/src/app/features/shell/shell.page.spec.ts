@@ -31,6 +31,10 @@ describe('ShellPage', () => {
     expect(element.querySelector('nav')?.textContent).toContain('Produtos');
     expect(element.querySelector('nav')?.textContent).toContain('Categorias');
     expect(element.querySelector('nav')?.textContent).toContain('Inventário');
+    const links = Array.from(element.querySelectorAll('nav a')).map((link) =>
+      link.getAttribute('href'),
+    );
+    expect(links).toEqual(['/products', '/categories', '/inventory']);
     expect(element.querySelector('router-outlet')).toBeTruthy();
     expect(element.querySelector('button')?.textContent).toContain('Sair');
   });
