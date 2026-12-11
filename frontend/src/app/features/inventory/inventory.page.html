@@ -1,0 +1,75 @@
+<section class="page">
+  <header class="page-header">
+    <h2>Estoque</h2>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="submit('increase')" novalidate>
+    <label for="movement-category">Categoria</label>
+    <select
+      id="movement-category"
+      [value]="categoryId()"
+      (change)="selectCategory($any($event.target).value)"
+    >
+      <option value="">Todas as categorias</option>
+      @for (category of categories(); track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+      }
+    </select>
+
+    <label for="movement-product">Produto</label>
+    <select id="movement-product" formControlName="product_id">
+      <option value="">Selecione um produto</option>
+      @for (product of filteredProducts(); track product.id) {
+        <option [value]="product.id">
+          {{ product.name }} ({{ product.category_name }}) — {{ product.quantity_total }}
+        </option>
+      }
+    </select>
+    @if (form.controls.product_id.touched && form.controls.product_id.invalid) {
+      <p class="field-error">Selecione um produto.</p>
+    }
+
+    <label for="movement-quantity">Quantidade</label>
+    <input id="movement-quantity" type="number" min="1" step="1" formControlName="quantity" />
+    @if (form.controls.quantity.touched && form.controls.quantity.invalid) {
+      <p class="field-error">Informe uma quantidade maior que zero.</p>
+    }
+
+    @if (formError()) {
+      <p class="error" role="alert">{{ formError() }}</p>
+    }
+
+    <div class="actions">
+      <button type="submit" [disabled]="busy()">Registrar entrada</button>
+      <button type="button" class="secondary" [disabled]="busy()" (click)="submit('decrease')">
+        Registrar saída
+      </button>
+    </div>
+  </form>
+
+  @if (success()) {
+    <p class="success" role="status">{{ success() }}</p>
+  }
+
+  @if (loading()) {
+    <p>Carregando estoque...</p>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <ul class="list">
+    @for (product of products(); track product.id) {
+      <li>
+        <div class="info">
+          <strong>{{ product.name }}</strong>
+          <span>{{ product.category_name }}</span>
+        </div>
+        <span class="quantity">{{ product.quantity_total }}</span>
+      </li>
+    } @empty {
+      <li class="empty">Nenhum produto cadastrado.</li>
+    }
+  </ul>
+</section>

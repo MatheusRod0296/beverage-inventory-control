@@ -225,8 +225,8 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 | INV-05 | P1: Inventário | Design | Implementing |
 | INV-06 | P1: Inventário | Design | Implementing |
 | INV-07 | P1: Inventário | Design | Implementing |
-| INV-08 | P1: Inventário | Design | Pending |
-| INV-09 | P1: Inventário | Design | Pending |
+| INV-08 | P1: Inventário | Design | Implementing |
+| INV-09 | P1: Inventário | Design | Implementing |
 | INV-10 | P1: Inventário | Design | Implementing |
 | PWA-01 | P2: PWA | Design | Pending |
 | PWA-02 | P2: PWA | Design | Pending |
