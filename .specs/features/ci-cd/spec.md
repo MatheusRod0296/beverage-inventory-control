@@ -104,9 +104,9 @@ O projeto não tem automação: build, testes e publicação são manuais, e o a
 | CICD-01 | P1: Pipeline de validação | In Design | Implementing |
 | CICD-02 | P1: Pipeline de validação | In Design | Implementing |
 | CICD-03 | P1: Pipeline de validação | In Design | Implementing |
-| CICD-04 | P1: Build de produção configurado | In Design | Pending |
-| CICD-05 | P1: Build de produção configurado | In Design | Pending |
-| CICD-06 | P1: Build de produção configurado | In Design | Pending |
+| CICD-04 | P1: Build de produção configurado | In Design | Implementing |
+| CICD-05 | P1: Build de produção configurado | In Design | Implementing |
+| CICD-06 | P1: Build de produção configurado | In Design | Implementing |
 | CICD-07 | P1: Publicação na Vercel | In Design | Pending |
 | CICD-08 | P1: Publicação na Vercel | In Design | Pending |
 | CICD-09 | P1: Publicação na Vercel | In Design | Pending |

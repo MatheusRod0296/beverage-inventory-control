@@ -10,7 +10,7 @@ Implement with the `tlc-spec-driven` skill.
 ## Progress
 
 - [ ] T1 — workflow de CI
-- [ ] T2 — build de produção
+- [x] T2 — build de produção
 - [ ] T3 — config Vercel
 - [ ] T4 — scripts e documentação
 
@@ -88,6 +88,8 @@ T1 → T2 → T3 → T4
 **Gate**: build
 
 **Commit**: `build(app): add production environment replacement`
+
+**Status**: ✅ Complete
 
 ---
 
