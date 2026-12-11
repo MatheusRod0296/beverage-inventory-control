@@ -17,19 +17,21 @@ Configure em **GitHub → Settings → Secrets and variables → Actions**:
 
 | Secret | Descrição |
 | ------ | --------- |
-| `PUBLIC_SUPABASE_URL` | URL do projeto Supabase real (ex.: `https://xxxx.supabase.co`) |
-| `PUBLIC_SUPABASE_ANON_KEY` | Anon/publishable key do projeto real (é pública no bundle) |
 | `VERCEL_TOKEN` | Token de conta em Vercel → Settings → Tokens |
-| `VERCEL_ORG_ID` | `orgId` de `frontend/.vercel/project.json` após `vercel link` |
-| `VERCEL_PROJECT_ID` | `projectId` de `frontend/.vercel/project.json` após `vercel link` |
+| `VERCEL_ORG_ID` | `orgId` de `.vercel/project.json` após `vercel link` na raiz |
+| `VERCEL_PROJECT_ID` | `projectId` de `.vercel/project.json` após `vercel link` na raiz |
+
+URL e anon key do Supabase **não** ficam em secrets do GitHub: são variáveis de ambiente do projeto na Vercel (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`, ambiente Production), usadas pelo `build:vercel`.
 
 Depois de configurar os secrets, crie a **variable** `DEPLOY_ENABLED=true` (Settings → Secrets and variables → Actions → Variables) para habilitar o job de deploy. Sem ela, o CI roda build/integração e ignora o deploy (mantém o pipeline verde).
 
 ## Vercel
 
-1. `npm i -g vercel` e `cd frontend && vercel link` (escolha/crie o projeto).
-2. Copie `orgId` e `projectId` de `frontend/.vercel/project.json` para os secrets.
-3. Root Directory do projeto Vercel deve ser `frontend` (ou configurar os mesmos caminhos do `vercel.json`).
+1. `npm i -g vercel` e, na **raiz do repositório**, `vercel link` (escolha o projeto `beverage-inventory-control`).
+2. Copie `orgId` e `projectId` de `.vercel/project.json` para os secrets.
+3. Root Directory do projeto Vercel = `frontend` (o `vercel.json` fica lá).
+4. Defina as variáveis de ambiente de Production:
+   `vercel env add PUBLIC_SUPABASE_URL production` e `vercel env add PUBLIC_SUPABASE_ANON_KEY production`.
 
 ## Build de produção
 

@@ -10,7 +10,8 @@
     "test": "ng test",
     "test:ci": "ng test --no-watch --no-progress",
     "test:integration": "vitest run --config integration/vitest.config.mts",
-    "write-env": "node scripts/write-env.mjs"
+    "write-env": "node scripts/write-env.mjs",
+    "build:vercel": "node scripts/write-env.mjs && ng build"
   },
   "private": true,
   "packageManager": "npm@11.11.0",

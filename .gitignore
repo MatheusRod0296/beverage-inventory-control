@@ -3,8 +3,12 @@ frontend/.angular/
 frontend/dist/
 frontend/dev-server.log
 frontend/src/environments/environment.remote.ts
+.vercel/
 supabase/.temp/
 supabase/.branches/
 .env
 .env.*
 !.env.example
+
+.vercel
+.env*
