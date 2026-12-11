@@ -191,14 +191,14 @@ Toda ambiguidade foi resolvida ou registrada aqui.
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| AUTH-01 | P1: Autenticação | Design | Pending |
+| AUTH-01 | P1: Autenticação | Design | Implementing |
 | AUTH-02 | P1: Autenticação | Design | Implementing |
 | AUTH-03 | P1: Autenticação | Design | Pending |
 | AUTH-04 | P1: Autenticação | Design | Pending |
 | AUTH-05 | P1: Autenticação | Design | Implementing |
 | AUTH-06 | P1: Autenticação | Design | Implementing |
-| AUTH-07 | P1: Autenticação | Design | Pending |
-| AUTH-08 | P1: Autenticação | Design | Pending |
+| AUTH-07 | P1: Autenticação | Design | Implementing |
+| AUTH-08 | P1: Autenticação | Design | Implementing |
 | AUTH-09 | P1: Autenticação | Design | Pending |
 | AUTH-10 | P1: Autenticação | Design | Pending |
 | CAT-01 | P1: Categorias | Design | Pending |
