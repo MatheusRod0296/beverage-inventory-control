@@ -1,0 +1,10 @@
+.menu-page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.menu-item {
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+}

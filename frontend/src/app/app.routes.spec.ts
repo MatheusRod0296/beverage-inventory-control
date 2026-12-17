@@ -11,6 +11,13 @@ describe('app routes', () => {
     expect(shell?.canActivate).toContain(authGuard);
   });
 
+  it('expõe o cardápio como rota pública', () => {
+    const menu = routes.find((route) => route.path === 'cardapio');
+
+    expect(menu).toBeDefined();
+    expect(menu?.canActivate).toBeUndefined();
+  });
+
   it('registra as páginas filhas do shell', () => {
     const shell = routes.find((route) => route.path === '');
     const children = shell?.children ?? [];

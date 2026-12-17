@@ -4,7 +4,9 @@ import { describeError } from '../domain/errors';
 import {
   isDescriptionValid,
   isNameValid,
+  isPriceValid,
   normalizeName,
+  normalizePrice,
   type Product,
   type ProductInput,
   type ProductPage,
@@ -112,10 +114,12 @@ export class ProductsService {
     category_id: string;
     name: string;
     description: string | null;
+    price: number;
   } {
     const categoryId = input.category_id?.trim();
     const name = normalizeName(input.name);
     const description = input.description?.trim() ? input.description.trim() : null;
+    const price = normalizePrice(input.price);
 
     if (!categoryId) {
       throw new Error('Selecione uma categoria.');
@@ -129,6 +133,10 @@ export class ProductsService {
       throw new Error('A descrição deve ter até 500 caracteres.');
     }
 
-    return { category_id: categoryId, name, description };
+    if (!isPriceValid(price)) {
+      throw new Error('Informe um preço válido maior ou igual a zero.');
+    }
+
+    return { category_id: categoryId, name, description, price };
   }
 }

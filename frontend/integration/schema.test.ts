@@ -51,6 +51,22 @@ describe('schema base', () => {
     expect(stock.data?.category_name).toBeTruthy();
   });
 
+  it('persiste preço com duas casas, expõe na view e rejeita valor negativo', async () => {
+    const updated = await admin.from('products').update({ price: 12.5 }).eq('id', productId);
+    expect(updated.error).toBeNull();
+
+    const stock = await admin
+      .from('product_stock')
+      .select('price')
+      .eq('id', productId)
+      .single();
+    expect(stock.error).toBeNull();
+    expect(stock.data?.price).toBe(12.5);
+
+    const negative = await admin.from('products').update({ price: -1 }).eq('id', productId);
+    expect(negative.error?.code).toBe('23514');
+  });
+
   it('oculta produto e categoria logicamente excluídos da view', async () => {
     await admin.from('inventory_items').insert({ product_id: productId, active: true });
     await admin.from('products').update({ deleted_at: new Date().toISOString() }).eq('id', productId);

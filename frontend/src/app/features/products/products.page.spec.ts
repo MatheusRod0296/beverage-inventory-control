@@ -18,6 +18,7 @@ const product: ProductStock = {
   category_id: 'cat-1',
   name: 'Água 500ml',
   description: null,
+  price: 12.5,
   deleted_at: null,
   created_at: '2026-01-01T00:00:00Z',
   category_name: 'Bebidas',
@@ -62,7 +63,7 @@ afterEach(() => {
 });
 
 describe('ProductsPage', () => {
-  it('exibe categoria e estoque na lista', async () => {
+  it('exibe categoria, preço e estoque na lista', async () => {
     const fixture = createPage([product]);
     await fixture.componentInstance.init();
     fixture.detectChanges();
@@ -70,6 +71,7 @@ describe('ProductsPage', () => {
     const list = fixture.nativeElement.querySelector('.list') as HTMLElement;
     expect(list.textContent).toContain('Água 500ml');
     expect(list.textContent).toContain('Bebidas');
+    expect(list.textContent).toContain('12,50');
     expect(list.querySelector('.badge')?.textContent).toContain('5');
   });
 
@@ -78,7 +80,7 @@ describe('ProductsPage', () => {
     const component = fixture.componentInstance;
     await component.init();
 
-    component.form.setValue({ category_id: '', name: '', description: '' });
+    component.form.setValue({ category_id: '', name: '', description: '', price: 0 });
     await component.save();
     fixture.detectChanges();
 
@@ -88,7 +90,20 @@ describe('ProductsPage', () => {
     );
   });
 
-  it('cria produto com nome normalizado e categoria selecionada', async () => {
+  it('rejeita preço negativo', async () => {
+    const fixture = createPage();
+    const component = fixture.componentInstance;
+    await component.init();
+
+    component.form.setValue({ category_id: 'cat-1', name: 'Água', description: '', price: -1 });
+    await component.save();
+    fixture.detectChanges();
+
+    expect(create).not.toHaveBeenCalled();
+    expect(component.formError()).toContain('Informe um preço válido maior ou igual a zero.');
+  });
+
+  it('cria produto com nome normalizado, categoria selecionada e preço', async () => {
     const fixture = createPage();
     const component = fixture.componentInstance;
     await component.init();
@@ -97,6 +112,7 @@ describe('ProductsPage', () => {
       category_id: 'cat-1',
       name: '  Água 500ml ',
       description: ' gelada ',
+      price: 9.99,
     });
     listProducts.mockResolvedValue([product]);
     await component.save();
@@ -105,6 +121,7 @@ describe('ProductsPage', () => {
       category_id: 'cat-1',
       name: 'Água 500ml',
       description: ' gelada ',
+      price: 9.99,
     });
     expect(component.products()).toEqual([product]);
   });
@@ -115,7 +132,7 @@ describe('ProductsPage', () => {
     await component.init();
     create.mockRejectedValue(new Error('Já existe um registro com esse nome.'));
 
-    component.form.setValue({ category_id: 'cat-1', name: 'Água 500ml', description: '' });
+    component.form.setValue({ category_id: 'cat-1', name: 'Água 500ml', description: '', price: 0 });
     await component.save();
     fixture.detectChanges();
 
@@ -137,6 +154,7 @@ describe('ProductsPage', () => {
       category_id: 'cat-1',
       name: 'Água 1L',
       description: '',
+      price: 12.5,
     });
   });
 

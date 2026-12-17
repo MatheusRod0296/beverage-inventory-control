@@ -8,6 +8,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/login/login.page').then((module) => module.LoginPage),
   },
   {
+    path: 'cardapio',
+    loadComponent: () => import('./features/menu/menu.page').then((module) => module.MenuPage),
+  },
+  {
     path: '',
     canActivate: [authGuard],
     loadComponent: () => import('./features/shell/shell.page').then((module) => module.ShellPage),

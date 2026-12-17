@@ -20,6 +20,7 @@ const product: ProductStock = {
   category_id: 'cat-1',
   name: 'Água 500ml',
   description: null,
+  price: 10,
   deleted_at: null,
   created_at: '2026-01-01T00:00:00Z',
   category_name: 'Bebidas',

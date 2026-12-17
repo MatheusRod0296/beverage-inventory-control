@@ -1,5 +1,6 @@
 export const NAME_MAX_LENGTH = 120;
 export const DESCRIPTION_MAX_LENGTH = 500;
+export const PRICE_MAX = 9999999999.99;
 
 export interface Category {
   id: string;
@@ -14,6 +15,7 @@ export interface Product {
   category_id: string;
   name: string;
   description: string | null;
+  price: number;
   deleted_at: string | null;
   created_at: string;
 }
@@ -64,6 +66,16 @@ export interface ProductInput {
   category_id: string;
   name: string;
   description: string | null;
+  price: number;
+}
+
+export interface PublicMenuItem {
+  product_id: string;
+  name: string;
+  description: string | null;
+  price: number;
+  category_id: string;
+  category_name: string;
 }
 
 export function normalizeName(raw: string): string {
@@ -81,4 +93,16 @@ export function isNameValid(raw: string): boolean {
 
 export function isDescriptionValid(raw: string | null | undefined): boolean {
   return raw == null || raw.length <= DESCRIPTION_MAX_LENGTH;
+}
+
+export function normalizePrice(raw: unknown): number {
+  return typeof raw === 'number' && Number.isFinite(raw) ? Math.round(raw * 100) / 100 : Number.NaN;
+}
+
+export function isPriceValid(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= PRICE_MAX;
+}
+
+export function formatPrice(value: number): string {
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }

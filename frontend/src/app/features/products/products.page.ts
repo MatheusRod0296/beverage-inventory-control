@@ -4,9 +4,12 @@ import { CategoriesService } from '../../data/categories.service';
 import { ProductsService } from '../../data/products.service';
 import { describeError } from '../../domain/errors';
 import {
+  formatPrice,
   isDescriptionValid,
   isNameValid,
+  isPriceValid,
   normalizeName,
+  normalizePrice,
   type Category,
   type ProductStock,
 } from '../../domain/models';
@@ -31,11 +34,13 @@ export class ProductsPage implements OnInit {
   readonly error = signal<string | null>(null);
   readonly formError = signal<string | null>(null);
   readonly editingId = signal<string | null>(null);
+  readonly formatPrice = formatPrice;
 
   readonly form = this.formBuilder.group({
     category_id: ['', [Validators.required]],
     name: ['', [Validators.required, Validators.maxLength(120)]],
     description: ['', [Validators.maxLength(500)]],
+    price: [0, [Validators.required, Validators.min(0)]],
   });
 
   ngOnInit(): void {
@@ -79,6 +84,7 @@ export class ProductsPage implements OnInit {
       category_id: product.category_id,
       name: product.name,
       description: product.description ?? '',
+      price: product.price,
     });
     this.formError.set(null);
   }
@@ -97,6 +103,7 @@ export class ProductsPage implements OnInit {
     const categoryId = this.form.controls.category_id.value;
     const name = normalizeName(this.form.controls.name.value);
     const description = this.form.controls.description.value;
+    const price = normalizePrice(this.form.controls.price.value);
 
     if (!categoryId) {
       this.form.controls.category_id.markAsTouched();
@@ -116,15 +123,21 @@ export class ProductsPage implements OnInit {
       return;
     }
 
+    if (!isPriceValid(price)) {
+      this.form.controls.price.markAsTouched();
+      this.formError.set('Informe um preço válido maior ou igual a zero.');
+      return;
+    }
+
     this.saving.set(true);
     this.formError.set(null);
 
     try {
       const id = this.editingId();
       if (id) {
-        await this.productsService.update(id, { category_id: categoryId, name, description });
+        await this.productsService.update(id, { category_id: categoryId, name, description, price });
       } else {
-        await this.productsService.create({ category_id: categoryId, name, description });
+        await this.productsService.create({ category_id: categoryId, name, description, price });
       }
 
       this.form.reset();

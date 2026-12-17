@@ -46,6 +46,7 @@ const product = {
   category_id: 'cat-1',
   name: 'Água 500ml',
   description: null,
+  price: 10,
   deleted_at: null,
   created_at: '2026-01-01T00:00:00Z',
 };
@@ -74,38 +75,48 @@ describe('ProductsService.create', () => {
     const service = createService({ data: product, error: null });
 
     await expect(
-      service.create({ category_id: ' cat-1 ', name: '  Água 500ml ', description: '  gelada  ' }),
+      service.create({ category_id: ' cat-1 ', name: '  Água 500ml ', description: '  gelada  ', price: 12.345 }),
     ).resolves.toEqual(product);
 
     expect(builder.insert).toHaveBeenCalledWith({
       category_id: 'cat-1',
       name: 'Água 500ml',
       description: 'gelada',
+      price: 12.35,
     });
   });
 
   it('rejeita categoria ausente sem chamar o banco', async () => {
     const service = createService();
 
-    await expect(service.create({ category_id: '  ', name: 'Água', description: null })).rejects.toThrow(
-      'Selecione uma categoria.',
-    );
+    await expect(
+      service.create({ category_id: '  ', name: 'Água', description: null, price: 0 }),
+    ).rejects.toThrow('Selecione uma categoria.');
     expect(builder.insert).not.toHaveBeenCalled();
   });
 
   it('rejeita nome vazio', async () => {
     const service = createService();
 
-    await expect(service.create({ category_id: 'cat-1', name: '  ', description: null })).rejects.toThrow(
-      'Informe um nome de 1 a 120 caracteres.',
-    );
+    await expect(
+      service.create({ category_id: 'cat-1', name: '  ', description: null, price: 0 }),
+    ).rejects.toThrow('Informe um nome de 1 a 120 caracteres.');
+  });
+
+  it('rejeita preço negativo', async () => {
+    const service = createService();
+
+    await expect(
+      service.create({ category_id: 'cat-1', name: 'Água', description: null, price: -1 }),
+    ).rejects.toThrow('Informe um preço válido maior ou igual a zero.');
+    expect(builder.insert).not.toHaveBeenCalled();
   });
 
   it('mapeia nome duplicado na categoria', async () => {
     const service = createService({ data: null, error: { code: '23505' } });
 
     await expect(
-      service.create({ category_id: 'cat-1', name: 'Água 500ml', description: null }),
+      service.create({ category_id: 'cat-1', name: 'Água 500ml', description: null, price: 0 }),
     ).rejects.toThrow('Já existe um registro com esse nome.');
   });
 
@@ -113,7 +124,7 @@ describe('ProductsService.create', () => {
     const service = createService({ data: null, error: { code: 'CT003' } });
 
     await expect(
-      service.create({ category_id: 'cat-1', name: 'Água 500ml', description: null }),
+      service.create({ category_id: 'cat-1', name: 'Água 500ml', description: null, price: 0 }),
     ).rejects.toThrow('Categoria indisponível para cadastro de produto.');
   });
 });
@@ -122,12 +133,13 @@ describe('ProductsService.update', () => {
   it('atualiza pelo id com campos normalizados', async () => {
     const service = createService({ data: product, error: null });
 
-    await service.update('prod-1', { category_id: 'cat-1', name: ' Água ', description: '' });
+    await service.update('prod-1', { category_id: 'cat-1', name: ' Água ', description: '', price: 5.5 });
 
     expect(builder.update).toHaveBeenCalledWith({
       category_id: 'cat-1',
       name: 'Água',
       description: null,
+      price: 5.5,
     });
     expect(builder.eq).toHaveBeenCalledWith('id', 'prod-1');
   });
